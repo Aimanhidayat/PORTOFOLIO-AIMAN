@@ -24,8 +24,9 @@ jobs:
           node-version: 22
         env:
           # Atur di Settings › Secrets and variables › Actions › Variables
-          SITE_URL: ${{ vars.SITE_URL }}
-          BASE_PATH: ${{ vars.BASE_PATH }}
+          # Bawaan: https://aimanhidayat.github.io/PORTOFOLIO-AIMAN/ (ubah jika memakai domain sendiri)
+          SITE_URL: ${{ vars.SITE_URL || 'https://aimanhidayat.github.io' }}
+          BASE_PATH: ${{ vars.BASE_PATH || '/PORTOFOLIO-AIMAN/' }}
           PUBLIC_CF_ANALYTICS_TOKEN: ${{ vars.CF_ANALYTICS_TOKEN }}
 
   deploy:
