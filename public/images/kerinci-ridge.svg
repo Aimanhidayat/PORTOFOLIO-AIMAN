@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 160" width="1440" height="160" preserveAspectRatio="xMidYMax slice">
+  <!-- Siluet Gunung Kerinci untuk tepi atas footer (dekoratif) -->
+  <defs>
+    <filter id="soft" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>
+  </defs>
+  <path d="M0 108 C200 80 360 92 520 86 C700 76 820 98 980 90 C1160 82 1300 96 1440 88 V160 H0 Z" fill="#1E3A8A" opacity=".26"/>
+  <path d="M1088 52 C1094 40 1104 34 1118 30 C1134 26 1150 30 1166 26 C1180 23 1192 26 1200 30 C1184 36 1166 38 1148 38 C1130 38 1112 42 1100 50 Z" fill="#1E3A8A" opacity=".18" filter="url(#soft)"/>
+  <path d="M850 160 C956 126 1034 90 1070 60 L1082 55 L1094 58 L1106 54 C1142 90 1216 126 1336 160 Z" fill="#16295A"/>
+  <path d="M0 122 C220 102 400 106 560 114 C700 121 800 110 880 116 C930 120 960 136 990 160 H0 Z" fill="#13244F"/>
+  <path d="M1220 160 C1290 130 1366 120 1440 118 V160 Z" fill="#13244F"/>
+  <path d="M0 134 C160 118 320 122 480 130 C660 140 780 124 940 132 C1100 140 1260 126 1440 130 V160 H0 Z" fill="#0B1A3D"/>
+</svg>

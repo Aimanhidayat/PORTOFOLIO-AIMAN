@@ -1,0 +1,13 @@
+---
+import CaseStudyPage from '../../../views/CaseStudyPage.astro';
+import { getProjects, slugOf } from '../../../lib/projects';
+
+export async function getStaticPaths() {
+  const entries = await getProjects('id');
+  return entries.map((entry) => ({ params: { slug: slugOf(entry) }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+---
+
+<CaseStudyPage entry={entry} />

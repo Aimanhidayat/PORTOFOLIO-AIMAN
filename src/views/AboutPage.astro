@@ -1,0 +1,265 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Timeline from '../components/Timeline.astro';
+import Icon, { type IconName } from '../components/Icon.astro';
+import { Picture } from 'astro:assets';
+import portrait from '../assets/aiman-face.jpg';
+import { site } from '../data/site';
+import { ui, url, route, alternatesFor, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+
+// TODO(Aiman): tinjau dan sesuaikan biografi ini; tambahkan asal daerah bila ingin (opsional, F-06).
+const L =
+  lang === 'id'
+    ? {
+        title: 'Tentang',
+        lead: 'Mahasiswa Magister Informatika UII, konsentrasi Sistem Informasi Enterprise, angkatan 2025.',
+        bio: [
+          'Saya tertarik pada titik temu antara kebijakan publik dan rancangan sistem: bagaimana regulasi seperti SPBE dan Perpres 82/2023 diterjemahkan menjadi proses bisnis, data, dan aplikasi yang benar-benar dipakai.',
+          'Di kampus, saya mendalami analisis kebutuhan, pemodelan proses bisnis, dan arsitektur sistem. Tesis saya meneliti kesenjangan transisi SPBE ke Pemerintah Digital di Provinsi Jambi, dengan fokus pada layanan pengaduan SP4N-LAPOR!.',
+        ],
+        focusTitle: 'Bidang yang saya kerjakan',
+        focus: [
+          { h: 'Analisis kebutuhan dan proses', d: 'Wawancara pemangku kepentingan, pemodelan BPMN, dan spesifikasi kebutuhan.' },
+          { h: 'Pemerintahan digital', d: 'Evaluasi SPBE, analisis kesenjangan, dan kajian regulasi transformasi digital.' },
+          { h: 'Arsitektur sistem', d: 'Pemodelan data (ERD), dekomposisi layanan, dan pencatatan keputusan arsitektur (ADR).' },
+        ],
+        eduTitle: 'Pendidikan',
+        facts: [
+          { k: 'Kampus', v: 'Universitas Islam Indonesia' },
+          { k: 'Program', v: 'Magister Informatika' },
+          { k: 'Konsentrasi', v: 'Sistem Informasi Enterprise' },
+          { k: 'Angkatan', v: '2025' },
+        ],
+      }
+    : {
+        title: 'About',
+        lead: "Master's student in Informatics at Universitas Islam Indonesia (UII), Enterprise Information Systems concentration, class of 2025.",
+        bio: [
+          'I work where public policy meets system design: how regulations such as Indonesia’s SPBE framework and Presidential Regulation 82/2023 become business processes, data, and applications that people actually use.',
+          'My coursework focuses on requirements analysis, business process modelling, and system architecture. My thesis examines the gaps in Jambi Province’s transition from SPBE to Digital Government, focusing on the SP4N-LAPOR! public complaint service.',
+        ],
+        focusTitle: 'What I work on',
+        focus: [
+          { h: 'Requirements and process analysis', d: 'Stakeholder interviews, BPMN modelling, and requirements specification.' },
+          { h: 'Digital government', d: 'SPBE evaluation, gap analysis, and digital transformation policy review.' },
+          { h: 'System architecture', d: 'Data modelling (ERD), service decomposition, and architecture decision records (ADR).' },
+        ],
+        eduTitle: 'Education',
+        facts: [
+          { k: 'University', v: 'Universitas Islam Indonesia' },
+          { k: 'Programme', v: "Master's in Informatics" },
+          { k: 'Concentration', v: 'Enterprise Information Systems' },
+          { k: 'Intake', v: '2025' },
+        ],
+      };
+const icons: IconName[] = ['process', 'government', 'architecture'];
+---
+
+<Base lang={lang} title={L.title} description={L.lead} alternates={alternatesFor('about')} current="about" ogType="profile">
+  <PageHead title={L.title} lead={L.lead} />
+
+  <section class="section">
+    <div class="container two-col">
+      <div class="main-col">
+        <div class="prose bio">
+          {L.bio.map((p) => <p>{p}</p>)}
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--primary" href={url(site.cv[lang])} download><Icon name="download" />{t.ctaCv}</a>
+          <a class="btn btn--secondary" href={route('projects', lang)}>{t.ctaProjects}<Icon name="arrow" /></a>
+        </div>
+        <div class="edu">
+          <h2 id="edu-title" class="h2">{L.eduTitle}</h2>
+          <Timeline lang={lang} />
+        </div>
+      </div>
+      <aside class="profile" aria-label={site.name}>
+        <Picture
+          src={portrait}
+          alt={lang === 'id' ? `Foto ${site.name}` : `Photo of ${site.name}`}
+          formats={['webp']}
+          fallbackFormat="jpg"
+          widths={[200, 400]}
+          sizes="200px"
+          quality={78}
+          loading="eager"
+          class="portrait"
+        />
+        <p class="profile-name">{site.name}</p>
+        <p class="profile-role">Information Systems &amp; Digital Government Analyst</p>
+        <dl class="facts">
+          {
+            L.facts.map((f) => (
+              <div>
+                <dt>{f.k}</dt>
+                <dd>{f.v}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--surface" aria-labelledby="focus-title">
+    <div class="container">
+      <h2 id="focus-title" class="h2">{L.focusTitle}</h2>
+      <ul class="focus">
+        {
+          L.focus.map((f, i) => (
+            <li>
+              <span class="icon-box">
+                <Icon name={icons[i]} />
+              </span>
+              <h3>{f.h}</h3>
+              <p class="muted">{f.d}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+</Base>
+
+<style>
+  .two-col {
+    display: grid;
+    gap: var(--space-6);
+    align-items: start;
+  }
+  @media (min-width: 900px) {
+    .two-col {
+      grid-template-columns: 7fr 4fr;
+      gap: var(--space-8);
+    }
+  }
+  .main-col {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .bio p:first-child {
+    font-size: var(--fs-20);
+    line-height: 1.55;
+    color: var(--text-primary);
+  }
+  .edu {
+    margin-top: var(--space-4);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--border);
+  }
+  @media (min-width: 900px) {
+    .profile {
+      position: sticky;
+      top: 96px;
+    }
+  }
+  .profile {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-2);
+    background: var(--bg);
+    box-shadow: var(--shadow-md);
+    max-width: 380px;
+  }
+  .profile {
+    text-align: center;
+    padding-top: var(--space-4);
+  }
+  .profile :global(.portrait) {
+    display: block;
+    width: 168px;
+    height: 168px;
+    margin: 0 auto var(--space-2);
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #fff;
+    box-shadow:
+      0 0 0 1px var(--accent-line),
+      0 12px 28px rgb(30 58 138 / 0.2);
+  }
+  .profile-name {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: var(--fs-20);
+    color: var(--text-primary);
+  }
+  .profile-role {
+    font-size: var(--fs-14);
+    color: var(--accent);
+    font-weight: 500;
+    margin: 2px 0 var(--space-2);
+  }
+  .facts {
+    text-align: left;
+    border-top: 1px solid var(--border);
+    padding-top: var(--space-2) !important;
+  }
+  .facts {
+    padding: var(--space-2) var(--space-1) var(--space-1);
+    display: grid;
+    gap: 12px;
+  }
+  .facts div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-2);
+    font-size: var(--fs-14);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+  }
+  .facts div:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  .facts dt {
+    color: var(--text-secondary);
+  }
+  .facts dd {
+    margin: 0;
+    font-weight: 600;
+    text-align: right;
+  }
+  .focus li {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+  }
+  .prose .btn-row {
+    margin-top: var(--space-4);
+  }
+  .h2 {
+    font-size: var(--fs-28);
+    margin-bottom: var(--space-4);
+  }
+  .focus {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--gutter);
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 760px) {
+    .focus {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .focus li {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4) var(--space-3);
+    box-shadow: var(--shadow-sm);
+  }
+  .focus h3 {
+    font-size: var(--fs-20);
+    margin-bottom: var(--space-1);
+  }
+</style>

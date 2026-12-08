@@ -1,0 +1,49 @@
+---
+// F-14: tombol salin email dengan umpan balik yang terbaca pembaca layar.
+import { site } from '../data/site';
+import { ui, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+
+<span class="copy-email" data-copy-email={site.email} data-ok={t.copied} data-fail={t.copyFailed}>
+  <button type="button" class="btn btn--secondary" hidden>{t.copyEmail}</button>
+  <span class="copy-status" role="status" aria-live="polite"></span>
+</span>
+
+<style>
+  .copy-email {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .copy-status {
+    font-size: var(--fs-14);
+    color: var(--text-secondary);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-copy-email]').forEach((wrap) => {
+    const btn = wrap.querySelector('button');
+    const status = wrap.querySelector<HTMLElement>('.copy-status');
+    if (!btn || !status || !navigator.clipboard) return;
+    btn.hidden = false;
+    let timer: number | undefined;
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(wrap.dataset.copyEmail ?? '');
+        status.textContent = wrap.dataset.ok ?? '';
+      } catch {
+        status.textContent = wrap.dataset.fail ?? '';
+      }
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => (status.textContent = ''), 4000);
+    });
+  });
+</script>

@@ -1,0 +1,81 @@
+---
+import { education, type Lang } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<ol class="timeline">
+  {
+    education.map((e) => (
+      <li class:list={['entry', { 'entry--current': e.current }]}>
+        {e.period && <p class="period">{typeof e.period === 'string' ? e.period : e.period[lang]}</p>}
+        <h3 class="degree">{e.degree[lang]}</h3>
+        <p class="institution">{e.institution}</p>
+        {e.detail[lang] && <p class="detail">{e.detail[lang]}</p>}
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .timeline {
+    list-style: none;
+    padding: 0;
+    border-left: 1px solid var(--border);
+    margin-left: 6px;
+    max-width: var(--measure);
+  }
+  .entry {
+    position: relative;
+    margin: 0 0 var(--space-3) var(--space-4);
+    padding: var(--space-3);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+  .entry--current {
+    border-color: var(--accent-line);
+    background: linear-gradient(160deg, var(--accent-soft), #fff 60%);
+  }
+  .entry:last-child {
+    margin-bottom: 0;
+  }
+  .entry::before {
+    content: '';
+    position: absolute;
+    left: calc(-1 * var(--space-4) - 6px);
+    top: 28px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1px solid var(--text-secondary);
+  }
+  .entry--current::before {
+    background: var(--accent);
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  .period {
+    font-size: var(--fs-14);
+    color: var(--text-secondary);
+    font-weight: 500;
+  }
+  .degree {
+    font-size: var(--fs-20);
+  }
+  .period + .degree {
+    margin-top: 4px;
+  }
+  .institution {
+    font-weight: 500;
+  }
+  .detail {
+    margin-top: var(--space-1);
+    color: var(--text-secondary);
+  }
+</style>

@@ -1,0 +1,504 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+import { ui, url, route, projectPath, projectUrl, languages, type Lang } from '../i18n/ui';
+import { getProjects, getCounterpart, slugOf, type Project } from '../lib/projects';
+
+interface Props {
+  entry: Project;
+}
+const { entry } = Astro.props;
+const lang = entry.data.lang;
+const t = ui[lang];
+const { title, role, year, status, tags, description, metrics, draft, kind, cover, coverAlt } = entry.data;
+const slug = slugOf(entry);
+const { Content, headings } = await render(entry);
+const toc = headings.filter((h) => h.depth === 2);
+
+const counterpart = await getCounterpart(entry);
+const otherLang: Lang = lang === 'id' ? 'en' : 'id';
+const alternates: Partial<Record<Lang, string>> = { [lang]: projectPath(slug, lang) };
+if (counterpart) alternates[otherLang] = projectPath(slug, otherLang);
+
+const others = (await getProjects(lang)).filter((p) => slugOf(p) !== slug);
+---
+
+<Base lang={lang} title={title} description={description} alternates={alternates} current="projects" ogType="article">
+  <article>
+    <!-- Kepala -->
+    <header class="case-head">
+      <div class="head-bg" aria-hidden="true"></div>
+      <div class="container">
+        <p class="crumb">
+          <a href={route('projects', lang)}><span aria-hidden="true">←</span> {t.backToProjects}</a>
+        </p>
+        <div class="case-hero">
+          <div class="case-title">
+            <ul class="tags" aria-label="Tags">
+              {tags.map((tag) => <li class="tag">{tag}</li>)}
+            </ul>
+            <h1>{title}</h1>
+            <p class="case-lead">{description}</p>
+            {
+              status === 'wip' && (
+                <p class="wip">
+                  <span class="wip-dot" aria-hidden="true" />
+                  {t.wip}
+                </p>
+              )
+            }
+          </div>
+          {
+            cover && (
+              <figure class="case-cover">
+                <img src={url(cover)} alt={coverAlt} width="640" height="360" fetchpriority="high" />
+              </figure>
+            )
+          }
+        </div>
+      </div>
+    </header>
+
+    <!-- Isi + sidebar -->
+    <div class="container case-layout">
+      <aside class="case-aside">
+        <div class="aside-card">
+          <p class="aside-title">{t.projectSummary}</p>
+          <dl class="facts">
+            <div>
+              <dt>{t.role}</dt>
+              <dd>{role}</dd>
+            </div>
+            <div>
+              <dt>{t.year}</dt>
+              <dd>{year}</dd>
+            </div>
+            <div>
+              <dt>{t.status}</dt>
+              <dd>{status === 'wip' ? t.statusWip : t.statusDone}</dd>
+            </div>
+            <div>
+              <dt>{t.caseLanguage}</dt>
+              <dd>{languages[lang].label}</dd>
+            </div>
+          </dl>
+        </div>
+
+        {
+          toc.length > 0 && (
+            <nav class="aside-card toc" aria-label={t.toc}>
+              <p class="aside-title">{t.toc}</p>
+              <ol>
+                {toc.map((h) => (
+                  <li>
+                    <a href={`#${h.slug}`}>{h.text}</a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )
+        }
+
+        <div class="aside-card aside-cta">
+          <p class="aside-cta-title">{t.interested}</p>
+          <a class="btn btn--primary" href={`mailto:${site.email}`}><Icon name="mail" />Email</a>
+          <a class="btn btn--secondary" href={url(site.cv[lang])} download><Icon name="download" />CV</a>
+        </div>
+      </aside>
+
+      <div class="case-main">
+        {
+          (draft || (kind === 'summary' && counterpart)) && (
+            <div class="notices">
+              {kind === 'summary' && counterpart && (
+                <p class="notice notice--info">
+                  {t.summaryNotice}{' '}
+                  <a href={projectUrl(slug, otherLang)} hreflang={otherLang}>
+                    {t.fullVersion}
+                  </a>
+                </p>
+              )}
+              {draft && <p class="notice">{t.draftNotice}</p>}
+            </div>
+          )
+        }
+
+        {
+          metrics.length > 0 && (
+            <ul class="metrics">
+              {metrics.map((m) => (
+                <li>
+                  <span class="metric-value">{m.value}</span>
+                  <span class="metric-label">{m.label}</span>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+
+        <div class="prose case-prose">
+          <Content />
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <!-- Studi kasus lain -->
+  <section class="section section--surface" aria-labelledby="others-title">
+    <div class="container">
+      <h2 id="others-title" class="others-title">{t.otherCases}</h2>
+      <ul class="others">
+        {
+          others.map((p) => (
+            <li>
+              <a href={projectUrl(slugOf(p), lang)} class="other">
+                {p.data.cover && (
+                  <img src={url(p.data.cover)} alt="" width="640" height="360" loading="lazy" decoding="async" />
+                )}
+                <span class="other-body">
+                  <span class="other-title">{p.data.title}</span>
+                  <span class="other-result">{p.data.result}</span>
+                  <span class="other-cta">
+                    {t.readCase} <Icon name="arrow" size={16} />
+                  </span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* ---------- Kepala ---------- */
+  .case-head {
+    position: relative;
+    isolation: isolate;
+    padding-block: var(--space-4) var(--space-6);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .head-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(50% 70% at 90% 10%, rgb(59 130 246 / 0.12), transparent 70%),
+      linear-gradient(#fff, #f8fafc);
+  }
+  .head-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('/images/pattern-grid.svg') center top / 40px 40px;
+    -webkit-mask-image: linear-gradient(#000, transparent 90%);
+    mask-image: linear-gradient(#000, transparent 90%);
+  }
+  .crumb {
+    font-size: var(--fs-14);
+    margin-bottom: var(--space-3);
+  }
+  .crumb a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .crumb a:hover {
+    border-color: var(--accent-line);
+    color: var(--accent);
+  }
+  .case-hero {
+    display: grid;
+    gap: var(--space-5);
+    align-items: center;
+  }
+  @media (min-width: 960px) {
+    .case-hero {
+      grid-template-columns: 1.1fr 1fr;
+      gap: var(--space-6);
+    }
+  }
+  .case-title {
+    display: grid;
+    gap: var(--space-2);
+    justify-items: start;
+  }
+  .case-head h1 {
+    font-size: clamp(var(--fs-28), 1.2rem + 2.6vw, 2.75rem);
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+  }
+  .case-lead {
+    font-size: 1.0625rem;
+    color: var(--text-secondary);
+    max-width: 56ch;
+  }
+  .wip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--fs-14);
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #92400e;
+  }
+  .wip-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--highlight);
+  }
+  .case-cover {
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 30px 60px -24px rgb(30 58 138 / 0.35), var(--shadow-sm);
+    background: var(--accent-soft);
+  }
+  .case-cover img {
+    width: 100%;
+    height: auto;
+  }
+
+  /* ---------- Tata letak ---------- */
+  .case-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+    padding-block: var(--space-6) var(--section-gap);
+  }
+  @media (min-width: 1024px) {
+    .case-layout {
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: var(--space-8);
+      align-items: start;
+    }
+    .case-aside {
+      grid-column: 2;
+      grid-row: 1;
+      position: sticky;
+      top: 88px;
+    }
+    .case-main {
+      grid-column: 1;
+      grid-row: 1;
+    }
+  }
+  .case-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    min-width: 0;
+  }
+  .notices {
+    display: grid;
+    gap: 12px;
+  }
+  .notice {
+    max-width: none;
+  }
+  .notice--info {
+    border-left-color: var(--accent-bright);
+    background: var(--accent-soft);
+  }
+  .case-prose {
+    max-width: 70ch;
+  }
+  .case-prose > :global(h2:first-child) {
+    margin-top: var(--space-2);
+  }
+
+  /* ---------- Sidebar ---------- */
+  .case-aside {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .aside-card {
+    padding: var(--space-3);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+  .aside-title {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+  }
+  .facts {
+    display: grid;
+    gap: 12px;
+  }
+  .facts div {
+    display: grid;
+    gap: 2px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .facts div:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+  .facts dt {
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+  }
+  .facts dd {
+    margin: 0;
+    font-weight: 600;
+    font-size: 0.9375rem;
+  }
+  .toc ol {
+    list-style: none;
+    padding: 0;
+    counter-reset: toc;
+    display: grid;
+    gap: 2px;
+  }
+  .toc li {
+    counter-increment: toc;
+  }
+  .toc a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 36px;
+    padding: 4px 8px;
+    border-radius: 8px;
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: 0.9375rem;
+  }
+  .toc a::before {
+    content: counter(toc);
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  .toc a:hover {
+    background: var(--surface);
+    color: var(--accent);
+  }
+  .aside-cta {
+    display: grid;
+    gap: 10px;
+    background: linear-gradient(160deg, var(--accent-soft), #fff 70%);
+  }
+  .aside-cta-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: var(--fs-20);
+  }
+  .aside-cta .btn {
+    width: 100%;
+    min-height: 44px;
+  }
+  @media (max-width: 1023px) {
+    .toc,
+    .aside-cta {
+      display: none;
+    }
+  }
+
+  /* ---------- Studi kasus lain ---------- */
+  .others-title {
+    font-size: var(--fs-28);
+    margin-bottom: var(--space-4);
+  }
+  .others {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--gutter);
+  }
+  @media (min-width: 760px) {
+    .others {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .other {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: var(--space-2);
+    align-items: center;
+    padding: 12px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    text-decoration: none;
+    color: var(--text-primary);
+    transition:
+      transform var(--transition),
+      box-shadow var(--transition),
+      border-color var(--transition);
+  }
+  .other:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--accent-line);
+    color: var(--text-primary);
+  }
+  .other img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .other-body {
+    display: grid;
+    gap: 4px;
+  }
+  .other-title {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1.3;
+  }
+  .other-result {
+    font-size: var(--fs-14);
+    color: var(--text-secondary);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .other-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--fs-14);
+    font-weight: 600;
+    color: var(--accent);
+  }
+  @media (max-width: 420px) {
+    .other {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

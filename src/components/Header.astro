@@ -1,0 +1,258 @@
+---
+import { site } from '../data/site';
+import { ui, url, route, navKeys, languages, type Lang, type RouteKey } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  alternates: Partial<Record<Lang, string>>;
+  current?: RouteKey;
+}
+const { lang, alternates, current } = Astro.props;
+const t = ui[lang];
+const langs = Object.keys(languages) as Lang[];
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href={route('home', lang)} aria-current={current === 'home' ? 'page' : undefined}>
+      <img src={url('/favicon.svg')} alt="" width="32" height="32" />
+      <span>{site.name}</span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="menu-icon" aria-hidden="true"></span>
+      {t.menu}
+    </button>
+
+    <nav id="site-nav" class="site-nav" aria-label={t.navLabel}>
+      <ul class="nav-list">
+        {
+          navKeys.map((key) => (
+            <li>
+              <a href={route(key, lang)} aria-current={current === key ? 'page' : undefined}>
+                {t.nav[key]}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <ul class="lang-switch" aria-label={t.langLabel}>
+        {
+          langs.map((l) =>
+            l === lang ? (
+              <li>
+                <span class="lang-current" aria-current="true" lang={l}>
+                  <abbr title={languages[l].label}>{languages[l].short}</abbr>
+                </span>
+              </li>
+            ) : alternates[l] ? (
+              <li>
+                <a href={url(alternates[l]!)} hreflang={l} lang={l} aria-label={languages[l].label}>
+                  {languages[l].short}
+                </a>
+              </li>
+            ) : null,
+          )
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid var(--border);
+    background: rgb(255 255 255 / 0.88);
+    -webkit-backdrop-filter: saturate(1.6) blur(12px);
+    backdrop-filter: saturate(1.6) blur(12px);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
+    min-height: 64px;
+    padding-block: var(--space-1);
+  }
+  .brand {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: var(--fs-16);
+    color: var(--text-primary);
+    text-decoration: none;
+    padding-block: var(--space-1);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand img {
+    border-radius: 8px;
+  }
+  @media (max-width: 400px) {
+    .header-inner {
+      column-gap: var(--space-1);
+    }
+    .brand {
+      font-size: var(--fs-14);
+      gap: 8px;
+    }
+    .brand img {
+      width: 28px;
+      height: 28px;
+    }
+    .menu-toggle {
+      padding: 0 12px;
+    }
+  }
+  .brand:hover {
+    color: var(--text-primary);
+  }
+  .site-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
+  }
+  .nav-list,
+  .lang-switch {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    padding: 0;
+    gap: 0 var(--space-1);
+  }
+  .nav-list a,
+  .lang-switch a,
+  .lang-current {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    min-width: 32px;
+    padding: 0 var(--space-1);
+    font-size: var(--fs-16);
+    font-weight: 500;
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+  .nav-list a:hover,
+  .lang-switch a:hover {
+    color: var(--accent);
+  }
+  .nav-list a[aria-current='page'] {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+  }
+  .lang-switch {
+    border-left: 1px solid var(--border);
+    padding-left: var(--space-2);
+  }
+  .lang-switch a {
+    color: var(--text-secondary);
+  }
+  .lang-current abbr {
+    text-decoration: none;
+  }
+
+  .menu-toggle {
+    display: none;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: 44px;
+    padding: 0 var(--space-2);
+    font: 500 var(--fs-16) var(--font-body);
+    color: var(--text-primary);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    cursor: pointer;
+  }
+  .menu-icon,
+  .menu-icon::before,
+  .menu-icon::after {
+    display: block;
+    width: 16px;
+    height: 2px;
+    background: currentColor;
+    position: relative;
+    transition: transform var(--transition);
+  }
+  .menu-icon::before,
+  .menu-icon::after {
+    content: '';
+    position: absolute;
+  }
+  .menu-icon::before {
+    top: -5px;
+  }
+  .menu-icon::after {
+    top: 5px;
+  }
+  .menu-toggle[aria-expanded='true'] .menu-icon {
+    background: transparent;
+  }
+  .menu-toggle[aria-expanded='true'] .menu-icon::before {
+    transform: translateY(5px) rotate(45deg);
+  }
+  .menu-toggle[aria-expanded='true'] .menu-icon::after {
+    transform: translateY(-5px) rotate(-45deg);
+  }
+
+  /* Seluler: menu dilipat hanya jika JavaScript aktif; tanpa JS navigasi tetap tampil. */
+  @media (max-width: 759px) {
+    :global(.js) .menu-toggle {
+      display: inline-flex;
+    }
+    :global(.js) .site-nav {
+      display: none;
+      width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+      padding-bottom: var(--space-2);
+    }
+    :global(.js) .site-nav.is-open {
+      display: flex;
+    }
+    :global(.js) .nav-list {
+      flex-direction: column;
+    }
+    :global(.js) .nav-list a {
+      min-height: 48px;
+      width: 100%;
+      border-bottom: 1px solid var(--border);
+    }
+    :global(.js) .lang-switch {
+      border-left: 0;
+      padding-left: 0;
+      padding-top: var(--space-1);
+    }
+  }
+  @media (min-width: 760px) {
+    .menu-toggle {
+      display: none !important;
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const nav = document.getElementById('site-nav');
+  if (toggle && nav) {
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('is-open', open);
+    };
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
+</script>

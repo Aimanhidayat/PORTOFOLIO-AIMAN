@@ -1,0 +1,173 @@
+---
+import Icon from './Icon.astro';
+import { site, whatsappUrl } from '../data/site';
+import { ui, url, route, navKeys, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <img class="ridge" src={url('/images/kerinci-ridge.svg')} alt="" width="1440" height="160" loading="lazy" decoding="async" />
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <p class="footer-name">
+        <img src={url('/favicon.svg')} alt="" width="36" height="36" />
+        {site.name}
+      </p>
+      <p>{t.positioning}</p>
+      <ul class="social">
+        <li>
+          <a href={`mailto:${site.email}`} aria-label="Email"><Icon name="mail" size={20} /></a>
+        </li>
+        <li>
+          <a href={whatsappUrl(lang)} target="_blank" rel="noopener" aria-label="WhatsApp"><Icon name="whatsapp" size={20} /></a>
+        </li>
+        <li>
+          <a href={site.linkedin} aria-label="LinkedIn"><Icon name="linkedin" size={20} /></a>
+        </li>
+        <li>
+          <a href={site.github} aria-label="GitHub"><Icon name="github" size={20} /></a>
+        </li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-heading">{t.footerContact}</h2>
+      <ul class="footer-links">
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><a href={whatsappUrl(lang)} target="_blank" rel="noopener">WhatsApp {site.whatsappDisplay}</a></li>
+        <li><a href={site.linkedin}>LinkedIn</a></li>
+        <li><a href={site.github}>GitHub</a></li>
+        <li><a href={url(site.cv[lang])} download>{t.ctaCv}</a></li>
+      </ul>
+    </div>
+    <nav aria-label={t.navLabel}>
+      <h2 class="footer-heading">{t.menu}</h2>
+      <ul class="footer-links">
+        <li><a href={route('home', lang)}>{t.nav.home}</a></li>
+        {navKeys.map((key) => <li><a href={route(key, lang)}>{t.nav[key]}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-base">
+    <p>© {year} {site.name}</p>
+    {site.photoCredit && <p class="credit">{site.photoCredit}</p>}
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    margin-top: clamp(64px, 10vw, 150px);
+    background: var(--ink);
+    color: var(--ink-text);
+    padding-top: var(--space-6);
+    font-size: var(--fs-14);
+  }
+  /* Siluet Gunung Kerinci yang naik dari tepi atas footer */
+  .ridge {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% - 1px);
+    width: 100%;
+    height: clamp(64px, 10vw, 150px);
+    object-fit: cover;
+    object-position: 75% 100%;
+    pointer-events: none;
+  }
+  .footer-inner {
+    display: grid;
+    gap: var(--space-5) var(--gutter);
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 760px) {
+    .footer-inner {
+      grid-template-columns: 2fr 1fr 1fr;
+    }
+  }
+  .footer-brand {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+  }
+  .footer-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: var(--fs-20);
+    color: #fff;
+  }
+  .footer-name img {
+    border-radius: 8px;
+  }
+  .social {
+    display: flex;
+    gap: 10px;
+    list-style: none;
+    padding: 0;
+    margin-top: 4px;
+  }
+  .social a {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    border: 1px solid rgb(255 255 255 / 0.18);
+    color: #fff;
+    transition:
+      background-color var(--transition),
+      border-color var(--transition);
+  }
+  .social a:hover {
+    background: rgb(255 255 255 / 0.08);
+    border-color: #fff;
+  }
+  .footer-heading {
+    font-family: var(--font-body);
+    font-size: var(--fs-14);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: var(--space-1);
+  }
+  .footer-links {
+    list-style: none;
+    padding: 0;
+  }
+  .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    color: var(--ink-text);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .footer-links a:hover {
+    color: #fff;
+    text-decoration: underline;
+  }
+  .site-footer :focus-visible {
+    outline-color: #fff;
+  }
+  .credit {
+    font-size: 0.8125rem;
+    opacity: 0.8;
+  }
+  .footer-base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px var(--space-3);
+    margin-top: var(--space-6);
+    padding-block: var(--space-3);
+    border-top: 1px solid rgb(255 255 255 / 0.12);
+  }
+</style>

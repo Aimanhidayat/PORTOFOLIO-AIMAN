@@ -1,0 +1,31 @@
+---
+// Foto Gunung Kerinci & kebun teh Kayu Aro sebagai latar. Astro membuat versi WebP (+ JPG cadangan)
+// dalam beberapa lebar, jadi perambat hanya mengunduh ukuran yang dibutuhkan.
+// AVIF tidak dipakai: untuk foto ini hasilnya lebih besar daripada WebP.
+import { Picture } from 'astro:assets';
+import kerinci from '../assets/gunung-kerinci.jpg';
+
+interface Props {
+  /** object-position, mis. "62% 40%" agar puncak tetap terlihat */
+  position?: string;
+  /** true untuk foto di atas lipatan (hero) agar dimuat lebih dulu */
+  priority?: boolean;
+}
+const { position = '62% 42%', priority = false } = Astro.props;
+---
+
+<Picture
+  src={kerinci}
+  alt=""
+  formats={['webp']}
+  fallbackFormat="jpg"
+  widths={[640, 960, 1280, 1600, 1920]}
+  sizes="100vw"
+  quality={62}
+  loading={priority ? 'eager' : 'lazy'}
+  fetchpriority={priority ? 'high' : 'auto'}
+  decoding="async"
+  class="photo-img"
+  style={`object-position: ${position}`}
+  pictureAttributes={{ class: 'photo-backdrop', 'aria-hidden': 'true' }}
+/>

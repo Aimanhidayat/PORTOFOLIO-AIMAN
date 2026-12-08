@@ -1,0 +1,706 @@
+/* ==========================================================
+   Token desain (PRD › Spesifikasi desain). Ubah nilai di sini saja.
+   ========================================================== */
+:root {
+  --bg: #ffffff;
+  --surface: #f8fafc;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --border: #e2e8f0;
+  --accent: #1e3a8a;
+  --accent-hover: #1e40af;
+
+  /* Palet pendukung: hanya dekoratif (ilustrasi, latar, garis). Teks tetap memakai token di atas. */
+  --accent-bright: #3b82f6;
+  --accent-soft: #eff6ff;
+  --accent-line: #bfdbfe;
+  --ink: #0b1a3d;
+  --ink-text: #cbd5e1;
+  --highlight: #f59e0b;
+
+  --shadow-sm: 0 1px 2px rgb(15 23 42 / 0.04), 0 2px 8px rgb(15 23 42 / 0.04);
+  --shadow-md: 0 4px 12px rgb(15 23 42 / 0.06), 0 16px 32px rgb(15 23 42 / 0.08);
+  --radius-lg: 16px;
+
+  --font-heading: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Skala 14 / 16 / 20 / 28 / 40 / 56 px */
+  --fs-14: 0.875rem;
+  --fs-16: 1rem;
+  --fs-20: 1.25rem;
+  --fs-28: 1.75rem;
+  --fs-40: 2.5rem;
+  --fs-56: 3.5rem;
+
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-12: 96px;
+
+  --container: 1120px;
+  --gutter: 24px;
+  --margin: 20px;
+  --radius: 8px;
+  --measure: 68ch;
+  --section-gap: var(--space-8);
+  --transition: 150ms ease;
+}
+
+@media (min-width: 900px) {
+  :root {
+    --section-gap: 88px;
+    --margin: 32px;
+  }
+}
+
+/* ---------- Reset ringan ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+html {
+  scroll-padding-top: 88px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: var(--fs-16);
+  line-height: 1.65;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  margin: 0;
+  text-wrap: balance;
+}
+p,
+ul,
+ol,
+dl,
+figure {
+  margin: 0;
+}
+a {
+  color: var(--accent);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+  transition: color var(--transition);
+}
+a:hover {
+  color: var(--accent-hover);
+  text-decoration-thickness: 2px;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+main:focus {
+  outline: none;
+}
+
+/* ---------- Animasi muncul saat digulir (kelas diberi lewat JS di Base.astro) ---------- */
+/* Animasi masuk */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.reveal:not(.in) {
+  opacity: 0;
+}
+/* fill "backwards": setelah selesai, efek hover (transform) tetap berfungsi */
+.reveal.in {
+  animation: rise 650ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) backwards;
+}
+.js .page-head .container > *,
+.js .hero-body > *,
+.js .hero-foot > * {
+  animation: rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.js .page-head .container > :nth-child(2),
+.js .hero-body > :nth-child(2) {
+  animation-delay: 80ms;
+}
+.js .page-head .container > :nth-child(3),
+.js .hero-body > :nth-child(3) {
+  animation-delay: 160ms;
+}
+.js .page-head .container > :nth-child(n + 4),
+.js .hero-body > :nth-child(4) {
+  animation-delay: 240ms;
+}
+.js .hero-body > :nth-child(n + 5) {
+  animation-delay: 320ms;
+}
+.js .hero-foot > * {
+  animation-delay: 420ms;
+}
+/* Foto latar sedikit "zoom out" saat halaman dibuka */
+@keyframes settle {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: none;
+  }
+}
+.js .photo-img {
+  animation: settle 1600ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media print {
+  .reveal:not(.in) {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal:not(.in) {
+    opacity: 1;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Utilitas ---------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + 2 * var(--margin));
+  margin-inline: auto;
+  padding-inline: var(--margin);
+}
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+.section {
+  padding-block: var(--section-gap);
+  border-top: 1px solid var(--border);
+}
+.section--surface {
+  background: var(--surface);
+}
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-14);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.section-kicker::before {
+  content: '';
+  width: 24px;
+  height: 2px;
+  background: var(--accent-bright);
+}
+.section--ink .section-kicker {
+  color: var(--accent-line);
+}
+.eyebrow {
+  font-size: var(--fs-14);
+  font-weight: 500;
+  color: var(--text-secondary);
+  letter-spacing: 0.02em;
+}
+.lead {
+  font-size: var(--fs-20);
+  line-height: 1.55;
+  color: var(--text-secondary);
+  max-width: var(--measure);
+}
+.muted {
+  color: var(--text-secondary);
+}
+
+/* Pola grid SVG yang memudar ke bawah */
+.bg-grid {
+  position: relative;
+  isolation: isolate;
+}
+.bg-grid::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url('/images/pattern-grid.svg') center top / 40px 40px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 30%, transparent 75%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 30%, transparent 75%);
+}
+
+/* Bagian gelap */
+.section--ink {
+  background: var(--ink);
+  color: #fff;
+  border-top: 0;
+}
+.section--ink .muted,
+.section--ink p {
+  color: var(--ink-text);
+}
+.section--ink a:not(.btn) {
+  color: #fff;
+}
+.section--ink a:not(.btn):hover {
+  color: var(--accent-line);
+}
+
+/* Pil label dengan titik status */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 10px;
+  border: 1px solid var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 999px;
+  font-size: var(--fs-14);
+  font-weight: 500;
+  line-height: 1.5;
+  width: fit-content;
+}
+.pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #16a34a;
+  box-shadow: 0 0 0 3px rgb(22 163 74 / 0.18);
+}
+
+/* Kotak ikon */
+.icon-box {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-line);
+  flex-shrink: 0;
+}
+
+/* ---------- Latar foto Gunung Kerinci ---------- */
+.photo-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-color: var(--ink);
+  color: #fff;
+}
+.photo-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Lapisan biru tua: kiri pekat untuk teks, kanan terbuka untuk gunung */
+.photo-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgb(11 26 61 / 0.92) 0%, rgb(11 26 61 / 0.78) 34%, rgb(11 26 61 / 0.25) 62%, rgb(11 26 61 / 0.05) 80%),
+    linear-gradient(180deg, rgb(11 26 61 / 0.35) 0%, transparent 30%);
+}
+@media (max-width: 899px) {
+  .photo-shade {
+    background:
+      linear-gradient(180deg, rgb(11 26 61 / 0.88) 0%, rgb(11 26 61 / 0.72) 55%, rgb(11 26 61 / 0.45) 100%);
+  }
+}
+.photo-section :focus-visible {
+  outline-color: #fff;
+}
+.photo-section a:not(.btn) {
+  color: #fff;
+}
+
+/* Pil lokasi foto */
+.photo-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 8px;
+  border-radius: 999px;
+  background: rgb(11 26 61 / 0.45);
+  border: 1px solid rgb(255 255 255 / 0.25);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+/* Kepala halaman dalam */
+.page-head {
+  padding-block: var(--space-8) var(--space-6);
+}
+.page-head .container {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+}
+.page-head h1 {
+  font-size: clamp(var(--fs-28), 1.2rem + 3vw, var(--fs-56));
+  letter-spacing: -0.025em;
+  color: #fff;
+}
+.page-head .lead {
+  color: #e2e8f0;
+  max-width: 52ch;
+  text-shadow: 0 1px 12px rgb(11 26 61 / 0.5);
+}
+@media (min-width: 900px) {
+  .page-head {
+    padding-block: 112px var(--space-8);
+  }
+}
+/* Judul bagian: label kecil di kolom kiri, isi di kanan (desktop) */
+.section-head {
+  grid-column: 1 / -1;
+  margin-bottom: var(--space-5);
+  display: grid;
+  gap: var(--space-1);
+}
+.section-head h2 {
+  font-size: var(--fs-28);
+}
+.section-head p {
+  color: var(--text-secondary);
+  max-width: var(--measure);
+}
+@media (min-width: 900px) {
+  .section-head h2 {
+    font-size: var(--fs-40);
+  }
+}
+
+/* ---------- Skip link ---------- */
+.skip-link {
+  position: absolute;
+  left: var(--space-2);
+  top: -100px;
+  z-index: 100;
+  padding: var(--space-1) var(--space-2);
+  background: var(--accent);
+  color: #fff;
+  border-radius: var(--radius);
+  font-weight: 500;
+}
+.skip-link:focus {
+  top: var(--space-1);
+  color: #fff;
+}
+
+/* ---------- Tombol ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: 48px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: var(--fs-16);
+  font-weight: 500;
+  text-decoration: none;
+  border: 1px solid var(--accent);
+  cursor: pointer;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    color var(--transition),
+    transform var(--transition),
+    box-shadow var(--transition);
+}
+.btn--primary {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 6px 16px rgb(30 58 138 / 0.22);
+}
+.btn--primary:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgb(30 58 138 / 0.28);
+}
+.btn--light {
+  background: #fff;
+  color: var(--accent);
+  border-color: #fff;
+}
+.btn--light:hover {
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+}
+/* Tombol WhatsApp (hijau gelap agar teks putih kontras ≥ 4.5:1) */
+.btn--wa,
+.section--ink a.btn--wa {
+  background: #128c4a;
+  color: #fff;
+  border-color: #128c4a;
+}
+.btn--wa:hover {
+  background: #0d6f3a;
+  border-color: #0d6f3a;
+  color: #fff;
+}
+.btn--ghost-light {
+  background: transparent;
+  color: #fff;
+  border-color: rgb(255 255 255 / 0.4);
+}
+.btn--ghost-light:hover {
+  border-color: #fff;
+  color: #fff;
+  background: rgb(255 255 255 / 0.08);
+}
+.btn .icon {
+  width: 18px;
+  height: 18px;
+}
+.btn--secondary {
+  background: transparent;
+  color: var(--accent);
+}
+.btn--secondary:hover {
+  background: var(--surface);
+  color: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* ---------- Tag ---------- */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  list-style: none;
+  padding: 0;
+}
+.tag {
+  display: inline-block;
+  font-size: var(--fs-14);
+  line-height: 1.4;
+  padding: 2px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-secondary);
+  background: var(--bg);
+}
+.badge {
+  display: inline-block;
+  font-size: var(--fs-14);
+  font-weight: 500;
+  line-height: 1.4;
+  padding: 2px 10px;
+  border-radius: 999px;
+  border: 1px dashed var(--text-secondary);
+  color: var(--text-primary);
+}
+
+/* ---------- Pemberitahuan ---------- */
+.notice {
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--text-primary);
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--fs-16);
+  max-width: var(--measure);
+}
+.notice + .notice {
+  margin-top: var(--space-2);
+}
+
+/* ---------- Blok metrik (maks. 3 per baris) ---------- */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-2);
+  list-style: none;
+  padding: 0;
+}
+.metrics li {
+  position: relative;
+  padding: var(--space-3);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.metrics li::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: linear-gradient(var(--accent), var(--accent-bright));
+}
+.metric-value {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--fs-40);
+  line-height: 1.1;
+  color: var(--accent);
+}
+.metric-label {
+  display: block;
+  font-size: var(--fs-14);
+  color: var(--text-secondary);
+  margin-top: 6px;
+  line-height: 1.5;
+}
+/* ---------- Prosa (studi kasus, riset) ---------- */
+.prose {
+  max-width: var(--measure);
+  font-size: var(--fs-16);
+}
+@media (min-width: 900px) {
+  .prose {
+    font-size: 1.0625rem;
+  }
+}
+.prose > * + * {
+  margin-top: 1.1em;
+}
+.prose h2 {
+  font-size: var(--fs-28);
+  margin-top: 2.2em;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+.prose h3 {
+  font-size: var(--fs-20);
+  margin-top: 1.8em;
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.3em;
+}
+.prose li + li {
+  margin-top: 0.4em;
+}
+.prose strong {
+  font-weight: 600;
+}
+.prose blockquote {
+  margin-inline: 0;
+  padding-left: var(--space-3);
+  border-left: 3px solid var(--border);
+  color: var(--text-secondary);
+}
+.prose table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--fs-14);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+@media (max-width: 599px) {
+  .prose table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+.prose th,
+.prose td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+}
+.prose tr:last-child td {
+  border-bottom: 0;
+}
+.prose th {
+  font-weight: 600;
+  background: var(--surface);
+  color: var(--text-primary);
+}
+.prose code {
+  font-size: 0.9em;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0 4px;
+}
+
+/* ---------- Definisi meta (peran, periode, status) ---------- */
+.meta-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-2) var(--space-3);
+}
+.meta-list dt {
+  font-size: var(--fs-14);
+  color: var(--text-secondary);
+}
+.meta-list dd {
+  margin: 2px 0 0;
+  font-weight: 500;
+}

@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { route } from '../i18n/ui';
+---
+
+<Base lang="id" title="404" description="Halaman tidak ditemukan · Page not found" alternates={{}}>
+  <PageHead title="Halaman tidak ditemukan" lead="Halaman yang Anda cari tidak ada atau sudah dipindahkan.">
+    <p class="lead" lang="en">Page not found. The page you are looking for does not exist or has moved.</p>
+    <div class="btn-row nf-cta">
+      <a class="btn btn--light" href={route('home', 'id')}>Kembali ke Beranda<Icon name="arrow" /></a>
+      <a class="btn btn--ghost-light" href={route('home', 'en')} hreflang="en" lang="en">English home page</a>
+    </div>
+  </PageHead>
+</Base>
+
+<style>
+  .nf-cta {
+    margin-top: var(--space-2);
+  }
+</style>

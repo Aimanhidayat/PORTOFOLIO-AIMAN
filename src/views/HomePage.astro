@@ -1,0 +1,869 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectList from '../components/ProjectList.astro';
+import Icon, { type IconName } from '../components/Icon.astro';
+import PhotoBackdrop from '../components/PhotoBackdrop.astro';
+import { Picture } from 'astro:assets';
+import face from '../assets/aiman-face.jpg';
+import { site, whatsappUrl } from '../data/site';
+import { research } from '../data/research';
+import { ui, url, route, alternatesFor, projectUrl, type Lang } from '../i18n/ui';
+import { getProjects } from '../lib/projects';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+const r = research[lang];
+const allProjects = await getProjects(lang);
+const projects = allProjects.slice(0, 3);
+const description =
+  lang === 'id'
+    ? `${site.name}, analis sistem informasi dan pemerintahan digital. Studi kasus SPBE, arsitektur microservices, dan riset e-government.`
+    : `${site.name}, information systems and digital government analyst. Case studies on e-government, microservice architecture, and research.`;
+
+const L =
+  lang === 'id'
+    ? {
+        open: 'Terbuka untuk peluang kerja & kolaborasi',
+        heroAlt: 'Ilustrasi alur dari regulasi ke proses bisnis dan data, yang membentuk layanan digital terpadu',
+        place: 'Gunung Kerinci & kebun teh Kayu Aro, Jambi',
+        stats: [
+          { v: 'S2', l: 'Magister Informatika, Universitas Islam Indonesia' },
+          { v: 'SIE', l: 'Konsentrasi Sistem Informasi Enterprise' },
+          { v: String(allProjects.length), l: 'Studi kasus dengan metode terdokumentasi' },
+          { v: '2', l: 'Regulasi utama yang dikaji: Perpres 95/2018 & 82/2023' },
+        ],
+        expertiseKicker: 'Keahlian',
+        expertiseTitle: 'Menghubungkan kebijakan, proses, dan teknologi',
+        expertiseLead: 'Tiga bidang yang saling melengkapi untuk membawa kebutuhan organisasi menjadi sistem yang berjalan.',
+        expertise: [
+          { icon: 'process', h: 'Analisis kebutuhan & proses', d: 'Menggali kebutuhan pemangku kepentingan dan memodelkan alur kerja yang jelas dan dapat diuji.', chips: ['BPMN', 'Use case', 'SRS'] },
+          { icon: 'government', h: 'Pemerintahan digital', d: 'Membaca regulasi transformasi digital dan mengukur kesiapan instansi terhadapnya.', chips: ['SPBE', 'Gap analysis', 'Perpres 82/2023'] },
+          { icon: 'architecture', h: 'Arsitektur sistem', d: 'Merancang data dan struktur layanan, lengkap dengan alasan di balik setiap keputusan.', chips: ['ERD', 'Microservices', 'ADR'] },
+        ],
+        processKicker: 'Cara kerja',
+        processTitle: 'Dari masalah ke rekomendasi yang bisa dijalankan',
+        steps: [
+          { icon: 'search', h: 'Pahami konteks', d: 'Regulasi, pemangku kepentingan, dan kondisi saat ini.' },
+          { icon: 'process', h: 'Modelkan proses', d: 'Alur as-is dan to-be dalam BPMN.' },
+          { icon: 'architecture', h: 'Rancang solusi', d: 'Data, integrasi, dan arsitektur sistem.' },
+          { icon: 'chart', h: 'Prioritaskan', d: 'Kesenjangan berbobot dan rekomendasi terukur.' },
+        ],
+        researchKicker: 'Riset',
+        researchImgAlt: 'Diagram kondisi as-is, kesenjangan, dan kondisi to-be',
+        caseLink: 'Studi kasus tesis',
+        rqTitle: 'Pertanyaan riset',
+        ctaKicker: 'Kontak',
+      }
+    : {
+        open: 'Open to roles & collaboration',
+        heroAlt: 'Illustration of a flow from regulation to business process and data, forming an integrated digital service',
+        place: 'Mount Kerinci & Kayu Aro tea estate, Jambi',
+        stats: [
+          { v: 'MSc', l: "Master's in Informatics, Universitas Islam Indonesia" },
+          { v: 'EIS', l: 'Enterprise Information Systems concentration' },
+          { v: String(allProjects.length), l: 'Case studies with documented methods' },
+          { v: '2', l: 'Core regulations studied: Reg. 95/2018 & 82/2023' },
+        ],
+        expertiseKicker: 'Expertise',
+        expertiseTitle: 'Connecting policy, process, and technology',
+        expertiseLead: 'Three complementary areas for turning organisational needs into systems that run.',
+        expertise: [
+          { icon: 'process', h: 'Requirements & process analysis', d: 'Eliciting stakeholder needs and modelling workflows that are clear and testable.', chips: ['BPMN', 'Use case', 'SRS'] },
+          { icon: 'government', h: 'Digital government', d: 'Reading digital transformation regulation and measuring how ready agencies are for it.', chips: ['SPBE', 'Gap analysis', 'Reg. 82/2023'] },
+          { icon: 'architecture', h: 'System architecture', d: 'Designing data and service structure, with the reasoning behind every decision.', chips: ['ERD', 'Microservices', 'ADR'] },
+        ],
+        processKicker: 'How I work',
+        processTitle: 'From problem to recommendations that can be acted on',
+        steps: [
+          { icon: 'search', h: 'Understand context', d: 'Regulations, stakeholders, and the current state.' },
+          { icon: 'process', h: 'Model processes', d: 'As-is and to-be flows in BPMN.' },
+          { icon: 'architecture', h: 'Design the solution', d: 'Data, integration, and system architecture.' },
+          { icon: 'chart', h: 'Prioritise', d: 'Weighted gaps and measurable recommendations.' },
+        ],
+        researchKicker: 'Research',
+        researchImgAlt: 'Diagram of the as-is state, the gap, and the to-be state',
+        caseLink: 'Thesis case study',
+        rqTitle: 'Research questions',
+        ctaKicker: 'Contact',
+      };
+const focus = ['SPBE', 'BPMN', 'ERD', 'Gap analysis', 'Microservices'];
+---
+
+<Base lang={lang} description={description} alternates={alternatesFor('home')} current="home" ogType="profile">
+  <!-- ================= HERO (foto Gunung Kerinci) ================= -->
+  <section class="hero photo-section" aria-labelledby="hero-title">
+    <PhotoBackdrop position="62% 40%" priority />
+    <div class="photo-shade" aria-hidden="true"></div>
+    <div class="container hero-grid">
+      <div class="hero-body">
+        <div class="hero-id">
+          <Picture
+            src={face}
+            alt={lang === 'id' ? `Foto ${site.name}` : `Photo of ${site.name}`}
+            formats={['webp']}
+            fallbackFormat="jpg"
+            widths={[96, 192]}
+            sizes="96px"
+            quality={80}
+            loading="eager"
+            class="avatar"
+          />
+          <p class="pill pill--glass"><span class="pill-dot" aria-hidden="true"></span>{L.open}</p>
+        </div>
+        <h1 id="hero-title">{site.name}</h1>
+        <p class="hero-role">
+          Information Systems &amp; <span class="hl">Digital Government</span> Analyst
+        </p>
+        <p class="hero-value">{t.value}</p>
+        <div class="btn-row hero-cta">
+          <a class="btn btn--light" href={url(site.cv[lang])} download>
+            <Icon name="download" />{t.ctaCv}
+          </a>
+          <a class="btn btn--ghost-light" href={route('projects', lang)}>
+            {t.ctaProjects}<Icon name="arrow" />
+          </a>
+        </div>
+        <ul class="focus" aria-label={lang === 'id' ? 'Fokus' : 'Focus'}>
+          {focus.map((f) => <li>{f}</li>)}
+        </ul>
+      </div>
+    </div>
+
+    <div class="container hero-foot">
+      <p class="photo-tag"><Icon name="pin" size={16} />{L.place}</p>
+      <ul class="stats">
+        {
+          L.stats.map((s) => (
+            <li>
+              <span class="stat-v">{s.v}</span>
+              <span class="stat-l">{s.l}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= KEAHLIAN ================= -->
+  <section class="section section--surface" aria-labelledby="exp-title">
+    <div class="container">
+      <div class="exp-head">
+        <div class="head">
+          <span class="section-kicker">{L.expertiseKicker}</span>
+          <h2 id="exp-title">{L.expertiseTitle}</h2>
+          <p>{L.expertiseLead}</p>
+        </div>
+        <div class="exp-art">
+          <img src={url('/images/hero-system.svg')} alt={L.heroAlt} width="560" height="460" loading="lazy" decoding="async" />
+        </div>
+      </div>      <ul class="expertise">
+        {
+          L.expertise.map((e, i) => (
+            <li>
+              <div class="exp-top">
+                <span class="icon-box">
+                  <Icon name={e.icon as IconName} />
+                </span>
+                <span class="exp-num" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+              </div>
+              <h3>{e.h}</h3>
+              <p class="muted">{e.d}</p>
+              <ul class="exp-chips">
+                {e.chips.map((c) => <li>{c}</li>)}
+              </ul>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= STUDI KASUS ================= -->
+  <section class="section" aria-labelledby="projects-title">
+    <div class="container">
+      <div class="head head--row">
+        <div>
+          <span class="section-kicker">{t.nav.projects}</span>
+          <h2 id="projects-title">{t.homeProjectsTitle}</h2>
+          <p>{t.homeProjectsLead}</p>
+        </div>
+        <a class="btn btn--secondary" href={route('projects', lang)}>{t.allProjects}<Icon name="arrow" /></a>
+      </div>
+      <ProjectList projects={projects} lang={lang} featureFirst />
+    </div>
+  </section>
+
+  <!-- ================= CARA KERJA ================= -->
+  <section class="section section--surface" aria-labelledby="process-title">
+    <div class="container">
+      <div class="head head--center">
+        <span class="section-kicker">{L.processKicker}</span>
+        <h2 id="process-title">{L.processTitle}</h2>
+      </div>
+      <ol class="steps">
+        {
+          L.steps.map((s, i) => (
+            <li>
+              <span class="step-icon">
+                <Icon name={s.icon as IconName} />
+                <span class="step-num" aria-hidden="true">
+                  {i + 1}
+                </span>
+              </span>
+              <h3>{s.h}</h3>
+              <p class="muted">{s.d}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= RISET ================= -->
+  <section class="section section--ink research" aria-labelledby="research-title">
+    <div class="container research-grid">
+      <div class="research-body">
+        <span class="section-kicker">{L.researchKicker}</span>
+        <h2 id="research-title">{t.homeResearchTitle}</h2>
+        <p class="status"><span class="status-dot" aria-hidden="true"></span>{r.status}</p>
+        <h3 class="research-title">{r.title}</h3>
+        <div class="rq">
+          <p class="rq-title">{L.rqTitle}</p>
+          <ol>{r.questions.map((q) => <li>{q}</li>)}</ol>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn--light" href={route('research', lang)}>{t.homeResearchLink}<Icon name="arrow" /></a>
+          <a class="btn btn--ghost-light" href={projectUrl('spbe-pemdi-jambi', lang)}>{L.caseLink}</a>
+        </div>
+      </div>
+      <div class="research-art">
+        <img src={url('/images/cover-spbe.svg')} alt={L.researchImgAlt} width="640" height="360" loading="lazy" decoding="async" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= KONTAK ================= -->
+  <section class="section cta-section" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="cta-panel">
+        <svg class="cta-deco" viewBox="0 0 400 300" aria-hidden="true" focusable="false">
+          <circle cx="320" cy="40" r="120" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="2"></circle>
+          <circle cx="320" cy="40" r="70" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="2" stroke-dasharray="4 8"></circle>
+          <circle cx="360" cy="230" r="10" fill="#F59E0B"></circle>
+        </svg>
+        <div class="cta-text">
+          <span class="section-kicker">{L.ctaKicker}</span>
+          <h2 id="contact-title">{t.homeContactTitle}</h2>
+          <p class="lead">{t.homeContactLead}</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn--light btn--lg" href={`mailto:${site.email}`}><Icon name="mail" />{site.email}</a>
+          <a class="btn btn--wa btn--lg" href={whatsappUrl(lang)} target="_blank" rel="noopener"><Icon name="whatsapp" />WhatsApp</a>
+          <a class="btn btn--ghost-light btn--lg" href={site.linkedin}><Icon name="linkedin" />LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* ================= Judul bagian ================= */
+  .head {
+    display: grid;
+    gap: 10px;
+    margin-bottom: var(--space-5);
+    max-width: 720px;
+  }
+  .head h2 {
+    font-size: clamp(var(--fs-28), 1.1rem + 2.2vw, var(--fs-40));
+    letter-spacing: -0.02em;
+  }
+  .head p {
+    color: var(--text-secondary);
+    font-size: 1.0625rem;
+  }
+  .head--row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-3);
+    max-width: none;
+  }
+  .head--row > div {
+    display: grid;
+    gap: 10px;
+    max-width: 720px;
+  }
+  .head--center {
+    margin-inline: auto;
+    text-align: center;
+    justify-items: center;
+  }
+
+  /* ================= Hero (foto) ================= */
+  .hero {
+    padding-block: var(--space-6) var(--space-5);
+  }
+  @media (min-width: 900px) {
+    .hero {
+      padding-block: 112px var(--space-6);
+    }
+  }
+  .hero-grid {
+    display: grid;
+  }
+  /* Ponsel: foto mulai lebih bawah agar puncak Kerinci muncul di bawah teks */
+  @media (max-width: 899px) {
+    .hero :global(.photo-backdrop) {
+      top: 30%;
+      -webkit-mask-image: linear-gradient(transparent, #000 18%);
+      mask-image: linear-gradient(transparent, #000 18%);
+    }
+    .hero .photo-shade {
+      background: linear-gradient(
+        180deg,
+        rgb(11 26 61 / 0.96) 0%,
+        rgb(11 26 61 / 0.86) 44%,
+        rgb(11 26 61 / 0.3) 60%,
+        rgb(11 26 61 / 0.15) 100%
+      );
+    }
+  }
+  .hero-body {
+    display: grid;
+    gap: 18px;
+    justify-items: start;
+    max-width: 640px;
+  }
+  .hero-id {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .hero-id :global(.avatar) {
+    display: block;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #fff;
+    box-shadow:
+      0 0 0 6px rgb(255 255 255 / 0.18),
+      0 12px 28px rgb(11 26 61 / 0.45);
+  }
+  @media (min-width: 760px) {
+    .hero-id :global(.avatar) {
+      width: 96px;
+      height: 96px;
+    }
+  }
+  .pill--glass {
+    background: rgb(255 255 255 / 0.12);
+    border-color: rgb(255 255 255 / 0.28);
+    color: #fff;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  .pill--glass .pill-dot {
+    background: #4ade80;
+    box-shadow: 0 0 0 3px rgb(74 222 128 / 0.25);
+  }
+  .hero h1 {
+    font-size: clamp(2.25rem, 1.3rem + 3.2vw, 3.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    color: #fff;
+    text-shadow: 0 2px 24px rgb(11 26 61 / 0.35);
+  }
+  .hero-role {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: clamp(1.125rem, 0.95rem + 0.9vw, 1.5rem);
+    line-height: 1.3;
+    color: #fff;
+  }
+  .hl {
+    color: #bfdbfe;
+    background: linear-gradient(transparent 62%, rgb(59 130 246 / 0.45) 62%);
+    padding-inline: 2px;
+  }
+  .hero-value {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: #e2e8f0;
+    max-width: 54ch;
+  }
+  @media (min-width: 760px) {
+    .hero-value {
+      font-size: 1.1875rem;
+    }
+  }
+  .hero-cta {
+    gap: 12px;
+    margin-top: 4px;
+  }
+  @media (min-width: 760px) {
+    .hero-cta .btn {
+      min-height: 52px;
+      padding-inline: 26px;
+    }
+  }
+  .hero-cta .btn--light {
+    box-shadow: 0 10px 24px rgb(11 26 61 / 0.3);
+  }
+  .focus {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+    margin-top: 4px;
+  }
+  .focus li {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgb(255 255 255 / 0.1);
+    border: 1px solid rgb(255 255 255 / 0.22);
+  }
+
+  .hero-foot {
+    display: grid;
+    justify-items: end;
+    gap: 12px;
+    margin-top: clamp(120px, 15vw, 230px);
+  }
+  @media (max-width: 759px) {
+    .hero-foot {
+      justify-items: start;
+      margin-top: 220px;
+    }
+  }
+
+  .stats {
+    width: 100%;
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    background: rgb(255 255 255 / 0.88);
+    -webkit-backdrop-filter: blur(12px) saturate(1.4);
+    backdrop-filter: blur(12px) saturate(1.4);
+    border: 1px solid rgb(255 255 255 / 0.9);
+    border-radius: var(--radius-lg);
+    box-shadow: 0 24px 48px -16px rgb(11 26 61 / 0.45);
+    overflow: hidden;
+    color: var(--text-primary);
+  }
+  @media (min-width: 900px) {
+    .stats {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .stats li {
+    display: grid;
+    gap: 4px;
+    align-content: start;
+    padding: var(--space-3);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .stats li:nth-child(2n) {
+    border-right: 0;
+  }
+  .stats li:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+  @media (min-width: 900px) {
+    .stats li {
+      border-bottom: 0;
+      border-right: 1px solid var(--border);
+      padding: var(--space-3) var(--space-4);
+    }
+    .stats li:nth-child(2n) {
+      border-right: 1px solid var(--border);
+    }
+    .stats li:last-child {
+      border-right: 0;
+    }
+  }
+  .stat-v {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: var(--fs-28);
+    line-height: 1.1;
+    color: var(--accent);
+  }
+  @media (max-width: 559px) {
+    .stats li {
+      padding: var(--space-2);
+    }
+  }
+  .stat-l {
+    font-size: var(--fs-14);
+    color: var(--text-secondary);
+    line-height: 1.45;
+  }
+
+  /* Ilustrasi di bagian Keahlian */
+  .exp-head {
+    display: grid;
+    gap: var(--space-4);
+    align-items: center;
+    margin-bottom: var(--space-5);
+  }
+  .exp-head .head {
+    margin-bottom: 0;
+  }
+  @media (min-width: 960px) {
+    .exp-head {
+      grid-template-columns: 1.1fr 1fr;
+      gap: var(--space-6);
+    }
+  }
+  .exp-art {
+    border-radius: 24px;
+    padding: var(--space-2);
+    background: #fff;
+    border: 1px solid var(--border);
+    box-shadow: 0 30px 60px -24px rgb(30 58 138 / 0.25);
+  }
+  .exp-art img {
+    width: 100%;
+    height: auto;
+  }
+  /* ================= Keahlian ================= */
+  .expertise {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--gutter);
+  }
+  @media (min-width: 860px) {
+    .expertise {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .expertise > li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: var(--space-4) var(--space-3) var(--space-3);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    transition:
+      transform var(--transition),
+      box-shadow var(--transition),
+      border-color var(--transition);
+  }
+  .expertise > li::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 200ms ease;
+  }
+  .expertise > li:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--accent-line);
+  }
+  .expertise > li:hover::before {
+    transform: scaleX(1);
+  }
+  .exp-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 4px;
+  }
+  .exp-num {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: var(--fs-28);
+    line-height: 1;
+    color: var(--border);
+  }
+  .expertise h3 {
+    font-size: var(--fs-20);
+  }
+  .expertise .muted {
+    flex-grow: 1;
+  }
+  .exp-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    padding: 14px 0 0;
+    border-top: 1px dashed var(--border);
+  }
+  .exp-chips li {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 10px;
+    border-radius: 6px;
+  }
+
+  /* ================= Cara kerja ================= */
+  .steps {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-4) var(--gutter);
+    position: relative;
+  }
+  @media (min-width: 760px) {
+    .steps {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1024px) {
+    .steps {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 32px;
+      left: 12.5%;
+      right: 12.5%;
+      border-top: 2px dashed var(--accent-line);
+    }
+  }
+  .steps li {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    text-align: center;
+    gap: 8px;
+    padding-inline: var(--space-1);
+  }
+  .step-icon {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--accent);
+    border: 1px solid var(--accent-line);
+    box-shadow: 0 0 0 8px var(--surface), var(--shadow-sm);
+    margin-bottom: var(--space-1);
+  }
+  .step-num {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  .steps h3 {
+    font-size: var(--fs-20);
+  }
+  .steps .muted {
+    max-width: 28ch;
+    text-wrap: balance;
+  }
+
+  /* ================= Riset ================= */
+  .research {
+    position: relative;
+    overflow: hidden;
+  }
+  .research::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 85% 20%, rgb(59 130 246 / 0.3), transparent 45%),
+      radial-gradient(circle at 10% 90%, rgb(30 58 138 / 0.55), transparent 50%);
+    pointer-events: none;
+  }
+  .research-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: var(--space-6);
+    align-items: center;
+  }
+  @media (min-width: 960px) {
+    .research-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-8);
+    }
+  }
+  .research-body {
+    display: grid;
+    gap: var(--space-2);
+    justify-items: start;
+  }
+  .research-body h2 {
+    font-size: clamp(var(--fs-28), 1.2rem + 2vw, var(--fs-40));
+  }
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px solid rgb(255 255 255 / 0.25);
+    background: rgb(255 255 255 / 0.06);
+    font-size: var(--fs-14);
+    font-weight: 500;
+    color: #fff !important;
+  }
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--highlight);
+    box-shadow: 0 0 0 3px rgb(245 158 11 / 0.25);
+  }
+  .research-title {
+    font-size: var(--fs-20);
+    line-height: 1.4;
+    color: #fff;
+  }
+  .rq {
+    width: 100%;
+    padding: var(--space-2) var(--space-3);
+    border-radius: 14px;
+    background: rgb(255 255 255 / 0.05);
+    border: 1px solid rgb(255 255 255 / 0.12);
+  }
+  .rq-title {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent-line) !important;
+    margin-bottom: 6px;
+  }
+  .rq ol {
+    padding-left: 1.2em;
+    font-size: 0.9375rem;
+    color: var(--ink-text);
+  }
+  .rq li + li {
+    margin-top: 6px;
+  }
+  .research-body .btn-row {
+    margin-top: var(--space-1);
+  }
+  .research-art img {
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0 30px 60px rgb(0 0 0 / 0.4);
+    border: 1px solid rgb(255 255 255 / 0.12);
+  }
+  @media (min-width: 960px) {
+    .research-art img {
+      transform: perspective(1200px) rotateY(-6deg);
+    }
+  }
+
+  /* ================= CTA ================= */
+  .cta-section {
+    border-top: 0;
+  }
+  .cta-panel {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-6) var(--space-3);
+    border-radius: 28px;
+    background:
+      radial-gradient(circle at 100% 0%, rgb(255 255 255 / 0.14), transparent 40%),
+      linear-gradient(135deg, #172554 0%, #1e3a8a 45%, #2563eb 100%);
+    color: #fff;
+    box-shadow: 0 30px 60px -20px rgb(30 58 138 / 0.45);
+  }
+  @media (min-width: 900px) {
+    .cta-panel {
+      grid-template-columns: 1.3fr 1fr;
+      align-items: center;
+      padding: var(--space-8);
+    }
+  }
+  .cta-deco {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: min(420px, 80%);
+    height: auto;
+    pointer-events: none;
+  }
+  .cta-text {
+    position: relative;
+    display: grid;
+    gap: var(--space-2);
+  }
+  .cta-panel .section-kicker {
+    color: #dbeafe;
+  }
+  .cta-panel .section-kicker::before {
+    background: #fff;
+  }
+  .cta-panel h2 {
+    font-size: clamp(var(--fs-28), 1.2rem + 2.4vw, 2.75rem);
+  }
+  .cta-panel .lead {
+    color: #dbeafe;
+  }
+  .cta-actions {
+    position: relative;
+    display: grid;
+    gap: 12px;
+  }
+  @media (min-width: 900px) {
+    .cta-actions {
+      justify-items: end;
+    }
+  }
+  .cta-actions .btn {
+    width: 100%;
+    max-width: 400px;
+    font-size: 0.9375rem;
+    padding-inline: 20px;
+  }
+  @media (min-width: 480px) {
+    .cta-actions .btn {
+      white-space: nowrap;
+    }
+  }
+  @media (max-width: 479px) {
+    .cta-actions .btn {
+      overflow-wrap: anywhere;
+    }
+  }
+</style>

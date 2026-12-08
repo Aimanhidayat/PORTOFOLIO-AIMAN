@@ -1,0 +1,239 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import CopyEmail from '../components/CopyEmail.astro';
+import Icon from '../components/Icon.astro';
+import { site, whatsappUrl } from '../data/site';
+import { ui, url, alternatesFor, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+const L =
+  lang === 'id'
+    ? {
+        title: 'Kontak',
+        lead: 'Cara tercepat menghubungi saya adalah lewat email. Saya biasanya membalas dalam 1–2 hari kerja.',
+        for: [
+          { h: 'Rekruter', d: 'Unduh CV atau kirim email tentang posisi analis sistem informasi.' },
+          { h: 'Instansi pemerintah dan GovTech', d: 'Diskusi tentang SPBE, Pemerintah Digital, atau analisis proses layanan.' },
+          { h: 'Akademik', d: 'Kolaborasi riset, beasiswa, atau diskusi seputar tesis.' },
+        ],
+        channels: 'Saluran',
+        cv: 'CV',
+        cvId: 'CV Bahasa Indonesia (PDF)',
+        cvEn: 'CV English (PDF)',
+        waBtn: 'Chat di WhatsApp',
+        sendEmail: 'Kirim email',
+      }
+    : {
+        title: 'Contact',
+        lead: 'Email is the fastest way to reach me. I usually reply within 1–2 working days.',
+        for: [
+          { h: 'Recruiters', d: 'Download my CV or email me about information systems analyst roles.' },
+          { h: 'Government and GovTech', d: 'Conversations about e-government, Digital Government, or service process analysis.' },
+          { h: 'Academia', d: 'Research collaboration, scholarships, or discussion about my thesis.' },
+        ],
+        channels: 'Channels',
+        cv: 'CV',
+        cvId: 'CV in Indonesian (PDF)',
+        cvEn: 'CV in English (PDF)',
+        waBtn: 'Chat on WhatsApp',
+        sendEmail: 'Send email',
+      };
+---
+
+<Base lang={lang} title={L.title} description={L.lead} alternates={alternatesFor('contact')} current="contact">
+  <PageHead title={L.title} lead={L.lead} />
+
+  <section class="section">
+    <div class="container contact">
+      <div class="channels">
+        <article class="ch">
+          <span class="ch-icon"><Icon name="mail" size={20} /></span>
+          <div class="ch-body">
+            <h2 class="ch-label">Email</h2>
+            <p class="ch-value">{site.email.split('@')[0]}<wbr />@{site.email.split('@')[1]}</p>
+            <div class="ch-actions">
+              <a class="btn btn--primary" href={`mailto:${site.email}`}><Icon name="mail" size={18} />{L.sendEmail}</a>
+              <CopyEmail lang={lang} />
+            </div>
+          </div>
+        </article>
+
+        <article class="ch">
+          <span class="ch-icon ch-icon--wa"><Icon name="whatsapp" size={20} /></span>
+          <div class="ch-body">
+            <h2 class="ch-label">WhatsApp</h2>
+            <p class="ch-value">{site.whatsappDisplay}</p>
+            <div class="ch-actions">
+              <a class="btn btn--wa" href={whatsappUrl(lang)} target="_blank" rel="noopener">
+                <Icon name="whatsapp" size={18} />{L.waBtn}
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <div class="ch-pair">
+          <article class="ch ch--list">
+            <h2 class="ch-label">{L.channels}</h2>
+            <ul class="links">
+              <li><a href={site.linkedin}><Icon name="linkedin" size={20} />LinkedIn</a></li>
+              <li><a href={site.github}><Icon name="github" size={20} />GitHub</a></li>
+              {site.scholar && <li><a href={site.scholar}><Icon name="book" size={20} />Google Scholar</a></li>}
+            </ul>
+          </article>
+          <article class="ch ch--list">
+            <h2 class="ch-label">{L.cv}</h2>
+            <ul class="links">
+              <li><a href={url(site.cv.id)} download hreflang="id"><Icon name="download" size={20} />{L.cvId}</a></li>
+              <li><a href={url(site.cv.en)} download hreflang="en"><Icon name="download" size={20} />{L.cvEn}</a></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+      <ul class="audiences">
+        {
+          L.for.map((f) => (
+            <li>
+              <h2>{f.h}</h2>
+              <p class="muted">{f.d}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact {
+    display: grid;
+    gap: var(--space-6);
+  }
+  @media (min-width: 900px) {
+    .contact {
+      grid-template-columns: 7fr 5fr;
+      gap: var(--gutter);
+    }
+  }
+  /* ---------- Kartu saluran kontak ---------- */
+  .channels {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+  }
+  .ch {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 6px var(--space-2);
+    align-items: start;
+    padding: 20px var(--space-3);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+  .ch-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .ch-icon--wa {
+    background: #e7f6ee;
+    color: #128c4a;
+  }
+  .ch-body {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+  }
+  .ch-label {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+  .ch-value {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--text-primary);
+    overflow-wrap: break-word;
+  }
+  .ch-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .ch-actions :global(.btn) {
+    min-height: 40px;
+    padding-inline: 16px;
+    font-size: 0.875rem;
+  }
+  @media (max-width: 479px) {
+    .ch {
+      grid-template-columns: 1fr;
+      padding: 20px;
+    }
+    .ch-value {
+      font-size: 0.9375rem;
+    }
+  }
+  .ch-pair {
+    display: grid;
+    gap: var(--space-3);
+  }
+  @media (min-width: 600px) {
+    .ch-pair {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .ch--list {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .links {
+    list-style: none;
+    padding: 0;
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 36px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+  .audiences {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+  }
+  .audiences li {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent-bright);
+    border-radius: 12px;
+    padding: 20px var(--space-3);
+  }
+  .audiences h2 {
+    font-size: 1.0625rem;
+    margin-bottom: 4px;
+  }
+  .audiences p {
+    font-size: 0.9375rem;
+  }
+</style>

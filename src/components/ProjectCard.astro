@@ -1,0 +1,208 @@
+---
+import Icon from './Icon.astro';
+import { ui, url, projectUrl, type Lang } from '../i18n/ui';
+import { slugOf, type Project } from '../lib/projects';
+
+interface Props {
+  project: Project;
+  lang: Lang;
+  headingLevel?: 'h2' | 'h3';
+  /** Kartu lebar: sampul di kiri, isi di kanan (desktop) */
+  featured?: boolean;
+}
+const { project, lang, headingLevel = 'h3', featured = false } = Astro.props;
+const t = ui[lang];
+const { title, role, tags, result, status, year, cover } = project.data;
+const href = projectUrl(slugOf(project), lang);
+const Heading = headingLevel;
+// Kartu biasa: tag dibatasi agar muat satu baris (judul antar-kartu tetap sejajar).
+const shownTags = featured
+  ? tags.slice(0, 4)
+  : tags.slice(0, 2).filter((_, i, arr) => i === 0 || arr[0].length + arr[1].length <= 28);
+---
+
+<article class:list={['card', { 'card--featured': featured }]}>
+  {
+    cover && (
+      <div class="card-cover">
+        <img src={url(cover)} alt="" width="640" height="360" loading="lazy" decoding="async" />
+        {status === 'wip' && <span class="badge-float">{t.wip}</span>}
+      </div>
+    )
+  }
+  <div class="card-body">
+    <ul class="tags" aria-label="Tags">
+      {shownTags.map((tag) => <li class="tag">{tag}</li>)}
+    </ul>
+    <Heading class="card-title">
+      <a href={href} class="card-link-main">{title}</a>
+    </Heading>
+    <p class="card-meta">
+      <span class="sr-only">{t.role}:</span>
+      {role}
+      <span aria-hidden="true"> · </span>
+      <span class="sr-only">, {t.year}:</span>
+      {year}
+    </p>
+    <p class="card-result">{result}</p>
+    <span class="card-cta" aria-hidden="true">
+      {t.readCase}
+      <span class="cta-arrow"><Icon name="arrow" size={16} /></span>
+    </span>
+  </div>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--bg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    transition:
+      transform var(--transition),
+      box-shadow var(--transition),
+      border-color var(--transition);
+  }
+  .card:hover,
+  .card:focus-within {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--accent-line);
+  }
+  .card-cover {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: var(--accent-soft);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .card-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 200ms ease;
+  }
+  .card:hover .card-cover img {
+    transform: scale(1.04);
+  }
+  .badge-float {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--text-primary);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border);
+  }
+  .badge-float::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--highlight);
+  }
+  .card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: var(--space-3);
+    flex-grow: 1;
+  }
+  .card-title {
+    font-size: var(--fs-20);
+    line-height: 1.3;
+  }
+  .card-link-main {
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+  .card-link-main::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-lg);
+  }
+  .card-link-main:focus-visible {
+    outline: none;
+  }
+  .card-link-main:focus-visible::after {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .card-meta {
+    font-size: var(--fs-14);
+    color: var(--text-secondary);
+    margin-top: -4px;
+  }
+  .card-result {
+    flex-grow: 1;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+  .card-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: var(--accent);
+  }
+  .cta-arrow {
+    display: inline-grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    transition:
+      background-color var(--transition),
+      color var(--transition),
+      transform var(--transition);
+  }
+  .card:hover .cta-arrow {
+    background: var(--accent);
+    color: #fff;
+    transform: translateX(3px);
+  }
+
+  /* ---------- Varian unggulan ---------- */
+  @media (min-width: 900px) {
+    .card--featured {
+      flex-direction: row;
+    }
+    .card--featured .card-cover {
+      flex: 0 0 56%;
+      aspect-ratio: auto;
+      min-height: 340px;
+      border-bottom: 0;
+      border-right: 1px solid var(--border);
+    }
+    .card--featured .card-body {
+      padding: var(--space-5);
+      justify-content: center;
+      gap: 16px;
+    }
+    .card--featured .card-title {
+      font-size: var(--fs-28);
+      line-height: 1.2;
+    }
+    .card--featured .card-result {
+      flex-grow: 0;
+      font-size: var(--fs-16);
+    }
+  }
+</style>

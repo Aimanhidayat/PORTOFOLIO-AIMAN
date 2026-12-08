@@ -1,0 +1,156 @@
+---
+import ProjectCard from './ProjectCard.astro';
+import { ui, type Lang } from '../i18n/ui';
+import type { Project } from '../lib/projects';
+
+interface Props {
+  projects: Project[];
+  lang: Lang;
+  /** F-11: tampilkan filter tag. Tanpa JavaScript filter tersembunyi dan semua proyek tampil. */
+  filter?: boolean;
+  headingLevel?: 'h2' | 'h3';
+  /** Kartu pertama tampil lebar (dipakai di Beranda) */
+  featureFirst?: boolean;
+}
+const { projects, lang, filter = false, headingLevel = 'h3', featureFirst = false } = Astro.props;
+const t = ui[lang];
+const tags = [...new Set(projects.flatMap((p) => p.data.tags))].sort((a, b) => a.localeCompare(b));
+---
+
+<div
+  class="project-list"
+  data-project-list
+  data-status-one={t.filterStatus(1).replace('1', '{n}')}
+  data-status-many={t.filterStatus(2).replace('2', '{n}')}
+>
+  {
+    filter && (
+      <div class="filter" data-filter hidden>
+        <p class="filter-label" id="filter-label">
+          {t.filterLabel}
+        </p>
+        <div class="filter-buttons" role="group" aria-labelledby="filter-label">
+          <button type="button" class="chip" data-tag="" aria-pressed="true">
+            {t.filterAll}
+          </button>
+          {tags.map((tag) => (
+            <button type="button" class="chip" data-tag={tag} aria-pressed="false">
+              {tag}
+            </button>
+          ))}
+        </div>
+        <p class="sr-only" aria-live="polite" data-filter-status />
+      </div>
+    )
+  }
+  <ul class:list={['cards', { 'cards--feature': featureFirst }]}>
+    {
+      projects.map((project, i) => (
+        <li data-tags={JSON.stringify(project.data.tags)}>
+          <ProjectCard project={project} lang={lang} headingLevel={headingLevel} featured={featureFirst && i === 0} />
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .cards {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--gutter);
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 760px) {
+    .cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 1024px) {
+    .cards {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  @media (min-width: 760px) {
+    .cards--feature {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .cards--feature > li:first-child {
+      grid-column: 1 / -1;
+    }
+  }
+  .cards li[hidden] {
+    display: none;
+  }
+  .filter {
+    display: grid;
+    gap: 12px;
+    margin-bottom: var(--space-5);
+    padding: var(--space-2) var(--space-3);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+  }
+  .filter-label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+  .filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+  }
+  .chip {
+    min-height: 34px;
+    padding: 0 14px;
+    font: 500 var(--fs-14) var(--font-body);
+    color: var(--text-primary);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    cursor: pointer;
+    transition:
+      border-color var(--transition),
+      background-color var(--transition);
+  }
+  .chip:hover {
+    border-color: var(--text-secondary);
+  }
+  .chip[aria-pressed='true'] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-project-list]').forEach((list) => {
+    const filter = list.querySelector<HTMLElement>('[data-filter]');
+    if (!filter) return;
+    const items = [...list.querySelectorAll<HTMLLIElement>('.cards > li')];
+    const buttons = [...filter.querySelectorAll<HTMLButtonElement>('button[data-tag]')];
+    const status = filter.querySelector<HTMLElement>('[data-filter-status]');
+    const one = list.dataset.statusOne ?? '{n}';
+    const many = list.dataset.statusMany ?? '{n}';
+    filter.hidden = false;
+
+    buttons.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        const tag = btn.dataset.tag ?? '';
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        let shown = 0;
+        items.forEach((li) => {
+          const tags: string[] = JSON.parse(li.dataset.tags ?? '[]');
+          const visible = tag === '' || tags.includes(tag);
+          li.hidden = !visible;
+          if (visible) shown++;
+        });
+        if (status) status.textContent = (shown === 1 ? one : many).replace('{n}', String(shown));
+      }),
+    );
+  });
+</script>

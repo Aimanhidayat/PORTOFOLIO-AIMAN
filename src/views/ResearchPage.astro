@@ -1,0 +1,217 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+import { research } from '../data/research';
+import { ui, alternatesFor, projectUrl, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+const r = research[lang];
+const L =
+  lang === 'id'
+    ? {
+        title: 'Riset',
+        lead: 'Tesis Magister Informatika UII tentang transisi SPBE ke Pemerintah Digital di tingkat pemerintah provinsi.',
+        statusLabel: 'Status',
+        abstract: 'Abstrak (judul kerja)',
+        questions: 'Pertanyaan riset',
+        framework: 'Kerangka teori',
+        method: 'Metodologi',
+        regulations: 'Rujukan regulasi',
+        dataNote:
+          'Data dan temuan dari Diskominfo Provinsi Jambi hanya ditampilkan setelah ada izin tertulis dan persetujuan pembimbing. Sampai saat itu, halaman ini memuat metode dan kerangka saja.',
+        publications: 'Publikasi',
+        scholar: 'Profil Google Scholar',
+        case: 'Lihat studi kasus terkait',
+        discuss: 'Diskusikan riset ini',
+        facts: [
+          { k: 'Lokasi', v: 'Provinsi Jambi' },
+          { k: 'Fokus', v: 'Indikator 19–20 SPBE, SP4N-LAPOR!' },
+          { k: 'Pendekatan', v: 'Gap analysis, BPMN' },
+          { k: 'Program', v: 'Magister Informatika UII' },
+        ],
+      }
+    : {
+        title: 'Research',
+        lead: "Master's thesis at Universitas Islam Indonesia on the transition from SPBE (e-government) to Digital Government at provincial level.",
+        statusLabel: 'Status',
+        abstract: 'Abstract (working title)',
+        questions: 'Research questions',
+        framework: 'Theoretical framework',
+        method: 'Methodology',
+        regulations: 'Regulatory references',
+        dataNote:
+          'Data and findings from the Jambi Provincial Communication and Informatics Office will only be published after written permission and supervisor approval. Until then, this page covers method and framework only.',
+        publications: 'Publications',
+        scholar: 'Google Scholar profile',
+        case: 'See the related case study',
+        discuss: 'Discuss this research',
+        facts: [
+          { k: 'Location', v: 'Jambi Province' },
+          { k: 'Focus', v: 'SPBE indicators 19–20, SP4N-LAPOR!' },
+          { k: 'Approach', v: 'Gap analysis, BPMN' },
+          { k: 'Programme', v: "Master's in Informatics, UII" },
+        ],
+      };
+---
+
+<Base lang={lang} title={L.title} description={L.lead} alternates={alternatesFor('research')} current="research">
+  <PageHead title={L.title} lead={L.lead} />
+
+  <section class="section">
+    <div class="container research">
+      <aside class="status-block">
+        <p class="eyebrow">{L.statusLabel}</p>
+        <p class="status"><span class="status-dot" aria-hidden="true"></span>{r.status}</p>
+        <p class="muted small">{r.statusDate}</p>
+        <dl class="facts">
+          {
+            L.facts.map((f) => (
+              <div>
+                <dt>{f.k}</dt>
+                <dd>{f.v}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <a class="btn btn--primary btn--block" href={`mailto:${site.email}`}><Icon name="mail" size={18} />{L.discuss}</a>
+      </aside>
+
+      <div class="prose">
+        <p class="eyebrow">{L.abstract}</p>
+        <h2 class="thesis-title">{r.title}</h2>
+        {r.abstract.map((p) => <p>{p}</p>)}
+
+        <h2>{L.questions}</h2>
+        <ol>{r.questions.map((q) => <li>{q}</li>)}</ol>
+
+        <h2>{L.framework}</h2>
+        <dl class="framework">
+          {
+            r.framework.map((f) => (
+              <div>
+                <dt>{f.term}</dt>
+                <dd>{f.desc}</dd>
+              </div>
+            ))
+          }
+        </dl>
+
+        <h2>{L.method}</h2>
+        <ol>{r.method.map((m) => <li>{m}</li>)}</ol>
+        <p class="notice">{L.dataNote}</p>
+
+        <h2>{L.regulations}</h2>
+        <ul>{r.regulations.map((reg) => <li>{reg.href ? <a href={reg.href}>{reg.label}</a> : reg.label}</li>)}</ul>
+
+        <h2>{L.publications}</h2>
+        <p>{r.publicationsNote}</p>
+        {site.scholar && <p><a href={site.scholar}>{L.scholar}</a></p>}
+
+        <p><a href={projectUrl('spbe-pemdi-jambi', lang)}>{L.case} →</a></p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .research {
+    display: grid;
+    gap: var(--space-5);
+  }
+  @media (min-width: 900px) {
+    .research {
+      grid-template-columns: 3fr 9fr;
+      gap: var(--gutter);
+      align-items: start;
+    }
+  }
+  .status-block {
+    padding: var(--space-3);
+    background: linear-gradient(160deg, var(--accent-soft), #fff 70%);
+    border: 1px solid var(--accent-line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+  @media (min-width: 900px) {
+    .status-block {
+      position: sticky;
+      top: 96px;
+    }
+  }
+  .status {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1.125rem;
+    line-height: 1.35;
+    margin-top: 4px;
+  }
+  .status-dot {
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--highlight);
+    box-shadow: 0 0 0 4px rgb(245 158 11 / 0.2);
+    transform: translateY(-2px);
+  }
+  .facts {
+    display: grid;
+    gap: 10px;
+    margin: var(--space-3) 0;
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--accent-line);
+  }
+  .facts dt {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+  }
+  .facts dd {
+    margin: 2px 0 0;
+    font-size: var(--fs-14);
+    font-weight: 500;
+    color: var(--text-primary);
+  }
+  .btn--block {
+    width: 100%;
+    justify-content: center;
+  }
+  .small {
+    font-size: var(--fs-14);
+    margin-top: var(--space-1);
+  }
+  .prose .thesis-title {
+    margin-top: var(--space-1);
+    padding-top: 0;
+    border-top: 0;
+  }
+  .framework {
+    display: grid;
+    gap: 12px;
+  }
+  .framework div {
+    padding: var(--space-2) var(--space-3);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent-bright);
+    border-radius: 12px;
+  }
+  .framework dt {
+    font-weight: 600;
+  }
+  .framework dd {
+    margin: 2px 0 0;
+    color: var(--text-secondary);
+  }
+</style>

@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import ProjectList from '../components/ProjectList.astro';
+import { ui, alternatesFor, type Lang } from '../i18n/ui';
+import { getProjects } from '../lib/projects';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+const projects = await getProjects(lang);
+---
+
+<Base lang={lang} title={t.projectsTitle} description={t.projectsLead} alternates={alternatesFor('projects')} current="projects">
+  <PageHead title={t.projectsTitle} lead={t.projectsLead} />
+  <section class="section">
+    <div class="container">
+      <ProjectList projects={projects} lang={lang} filter headingLevel="h2" />
+    </div>
+  </section>
+</Base>

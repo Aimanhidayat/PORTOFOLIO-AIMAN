@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 460" width="560" height="460" role="img" aria-labelledby="t d">
+  <title id="t">Dari regulasi ke layanan digital</title>
+  <desc id="d">Diagram alur: regulasi menurunkan proses bisnis dan model data, yang bersama-sama membentuk layanan digital terintegrasi.</desc>
+  <defs>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0F172A" flood-opacity="0.10"/>
+    </filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#3B82F6"/>
+    </marker>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#BFDBFE"/>
+    </pattern>
+    <linearGradient id="bar" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#1E3A8A"/>
+      <stop offset="1" stop-color="#3B82F6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- latar -->
+  <circle cx="150" cy="290" r="150" fill="#EFF6FF"/>
+  <circle cx="470" cy="80" r="70" fill="#EFF6FF"/>
+  <rect x="300" y="300" width="250" height="150" fill="url(#dots)"/>
+  <rect x="0" y="0" width="170" height="120" fill="url(#dots)" opacity=".7"/>
+
+  <!-- konektor -->
+  <g fill="none" stroke="#3B82F6" stroke-width="2" stroke-dasharray="5 6" stroke-linecap="round">
+    <path d="M236 94 C 268 94 270 124 298 124" marker-end="url(#arr)"/>
+    <path d="M122 150 L 122 208" marker-end="url(#arr)"/>
+    <path d="M440 194 L 440 244" marker-end="url(#arr)"/>
+    <path d="M242 304 C 262 304 260 334 278 334" marker-end="url(#arr)"/>
+  </g>
+
+  <!-- 1. Regulasi -->
+  <g filter="url(#sh)">
+    <rect x="24" y="32" width="212" height="118" rx="14" fill="#fff" stroke="#E2E8F0"/>
+  </g>
+  <rect x="44" y="52" width="38" height="46" rx="6" fill="#EFF6FF" stroke="#BFDBFE"/>
+  <path d="M52 64h22M52 72h22M52 80h14" stroke="#1E3A8A" stroke-width="2.4" stroke-linecap="round"/>
+  <text x="96" y="70" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Regulasi</text>
+  <text x="96" y="89" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">Perpres 82/2023</text>
+  <rect x="44" y="114" width="150" height="7" rx="3.5" fill="#E2E8F0"/>
+  <rect x="44" y="128" width="104" height="7" rx="3.5" fill="#E2E8F0"/>
+
+  <!-- 2. Proses bisnis (BPMN) -->
+  <g filter="url(#sh)">
+    <rect x="300" y="62" width="236" height="132" rx="14" fill="#fff" stroke="#E2E8F0"/>
+  </g>
+  <text x="320" y="92" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Proses bisnis</text>
+  <rect x="460" y="77" width="56" height="22" rx="11" fill="#EFF6FF"/>
+  <text x="488" y="92" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#1E3A8A">BPMN</text>
+  <g stroke="#1E3A8A" stroke-width="2" fill="#fff">
+    <circle cx="330" cy="150" r="9"/>
+    <path d="M339 150h11M396 150h12M452 150h8M504 150h4" fill="none"/>
+    <rect x="350" y="136" width="46" height="28" rx="6" fill="#EFF6FF"/>
+    <path d="M430 136 L444 150 L430 164 L416 150 Z" fill="#FEF3C7" stroke="#D97706"/>
+    <path d="M408 150h8" fill="none"/>
+    <rect x="460" y="136" width="44" height="28" rx="6" fill="#EFF6FF"/>
+    <circle cx="517" cy="150" r="9" stroke-width="3.5"/>
+  </g>
+
+  <!-- 3. Data (ERD) -->
+  <g filter="url(#sh)">
+    <rect x="40" y="212" width="202" height="134" rx="14" fill="#fff" stroke="#E2E8F0"/>
+  </g>
+  <g fill="#EFF6FF" stroke="#1E3A8A" stroke-width="2">
+    <path d="M60 240 v26 a20 7 0 0 0 40 0 v-26"/>
+    <ellipse cx="80" cy="240" rx="20" ry="7" fill="#DBEAFE"/>
+    <path d="M60 253 a20 7 0 0 0 40 0" fill="none"/>
+  </g>
+  <text x="114" y="252" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Data</text>
+  <text x="114" y="271" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" fill="#475569">ERD · interoperabilitas</text>
+  <g stroke="#94A3B8" stroke-width="1.5">
+    <rect x="60" y="292" width="62" height="38" rx="5" fill="#fff"/>
+    <rect x="60" y="292" width="62" height="11" rx="5" fill="#1E3A8A" stroke="#1E3A8A"/>
+    <rect x="160" y="292" width="62" height="38" rx="5" fill="#fff"/>
+    <rect x="160" y="292" width="62" height="11" rx="5" fill="#3B82F6" stroke="#3B82F6"/>
+    <path d="M122 314h38M152 308l8 6-8 6" fill="none" stroke="#1E3A8A" stroke-width="2"/>
+  </g>
+
+  <!-- 4. Layanan digital -->
+  <g filter="url(#sh)">
+    <rect x="280" y="248" width="256" height="196" rx="14" fill="#fff" stroke="#E2E8F0"/>
+  </g>
+  <path d="M280 262 a14 14 0 0 1 14 -14 h228 a14 14 0 0 1 14 14 v16 h-256 z" fill="#F1F5F9"/>
+  <circle cx="298" cy="263" r="4" fill="#CBD5E1"/>
+  <circle cx="312" cy="263" r="4" fill="#CBD5E1"/>
+  <circle cx="326" cy="263" r="4" fill="#CBD5E1"/>
+  <text x="300" y="306" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#0F172A">Layanan digital</text>
+  <rect x="426" y="292" width="92" height="22" rx="11" fill="#DCFCE7"/>
+  <path d="M436 303l4 4 7-8" fill="none" stroke="#15803D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="452" y="307" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#166534">Terpadu</text>
+  <g fill="url(#bar)">
+    <rect x="304" y="384" width="22" height="38" rx="4"/>
+    <rect x="336" y="364" width="22" height="58" rx="4"/>
+    <rect x="368" y="374" width="22" height="48" rx="4"/>
+    <rect x="400" y="344" width="22" height="78" rx="4"/>
+  </g>
+  <rect x="440" y="334" width="78" height="8" rx="4" fill="#E2E8F0"/>
+  <rect x="440" y="350" width="60" height="8" rx="4" fill="#E2E8F0"/>
+  <rect x="440" y="366" width="70" height="8" rx="4" fill="#E2E8F0"/>
+  <rect x="440" y="394" width="78" height="28" rx="8" fill="#1E3A8A"/>
+  <text x="479" y="412" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#fff">Lapor</text>
+
+  <!-- chip -->
+  <g font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="600">
+    <rect x="238" y="4" width="62" height="26" rx="13" fill="#1E3A8A"/>
+    <text x="269" y="21" text-anchor="middle" fill="#fff">SPBE</text>
+    <rect x="40" y="372" width="112" height="26" rx="13" fill="#fff" stroke="#BFDBFE"/>
+    <circle cx="56" cy="385" r="4" fill="#F59E0B"/>
+    <text x="102" y="389" text-anchor="middle" fill="#1E3A8A">Gap analysis</text>
+    <rect x="160" y="410" width="58" height="26" rx="13" fill="#fff" stroke="#BFDBFE"/>
+    <text x="189" y="427" text-anchor="middle" fill="#1E3A8A">API</text>
+  </g>
+</svg>

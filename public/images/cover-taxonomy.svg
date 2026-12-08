@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-labelledby="t">
+  <title id="t">Taksonomi riset e-government: empat dimensi klasifikasi</title>
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.3" fill="#C7D2FE"/>
+    </pattern>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0F172A" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+  <rect width="640" height="360" fill="#EEF2FF"/>
+  <rect width="640" height="360" fill="url(#dots)"/>
+
+  <g font-family="Inter, Segoe UI, Arial, sans-serif">
+    <!-- tumpukan dokumen -->
+    <g transform="translate(36 40)">
+      <rect x="12" y="0" width="54" height="68" rx="6" fill="#fff" stroke="#C7D2FE"/>
+      <rect x="6" y="6" width="54" height="68" rx="6" fill="#fff" stroke="#C7D2FE"/>
+      <rect x="0" y="12" width="54" height="68" rx="6" fill="#fff" stroke="#A5B4FC"/>
+      <path d="M10 30h34M10 40h34M10 50h24" stroke="#1E3A8A" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+    <path d="M100 90 C 160 90 200 60 250 60" fill="none" stroke="#6366F1" stroke-width="2" stroke-dasharray="5 6"/>
+
+    <!-- akar -->
+    <g filter="url(#sh)"><rect x="250" y="40" width="140" height="40" rx="20" fill="#1E3A8A"/></g>
+    <text x="320" y="65" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">E-government</text>
+
+    <!-- garis cabang -->
+    <g fill="none" stroke="#94A3B8" stroke-width="2">
+      <path d="M320 80 V 108 M98 108 H 542 M98 108 V 130 M246 108 V 130 M394 108 V 130 M542 108 V 130"/>
+      <path d="M98 172 V 196 M64 196 H 132 M64 196 V 214 M132 196 V 214"/>
+      <path d="M246 172 V 196 M212 196 H 280 M212 196 V 214 M280 196 V 214"/>
+      <path d="M394 172 V 196 M360 196 H 428 M360 196 V 214 M428 196 V 214"/>
+      <path d="M542 172 V 196 M508 196 H 576 M508 196 V 214 M576 196 V 214"/>
+    </g>
+
+    <!-- dimensi -->
+    <g filter="url(#sh)" fill="#fff" stroke="#E2E8F0">
+      <rect x="40" y="130" width="116" height="42" rx="10"/>
+      <rect x="188" y="130" width="116" height="42" rx="10"/>
+      <rect x="336" y="130" width="116" height="42" rx="10"/>
+      <rect x="484" y="130" width="116" height="42" rx="10"/>
+    </g>
+    <g font-size="13" font-weight="700" fill="#0F172A" text-anchor="middle">
+      <text x="98" y="156">Interaction</text>
+      <text x="246" y="156">Focus</text>
+      <text x="394" y="156">Method</text>
+      <text x="542" y="156">Context</text>
+    </g>
+    <g fill="#1E3A8A"><rect x="40" y="130" width="116" height="5" rx="2.5"/></g>
+    <g fill="#3B82F6"><rect x="188" y="130" width="116" height="5" rx="2.5"/></g>
+    <g fill="#6366F1"><rect x="336" y="130" width="116" height="5" rx="2.5"/></g>
+    <g fill="#F59E0B"><rect x="484" y="130" width="116" height="5" rx="2.5"/></g>
+
+    <!-- kategori -->
+    <g font-size="11" font-weight="600" text-anchor="middle">
+      <rect x="36" y="214" width="56" height="26" rx="13" fill="#DBEAFE"/><text x="64" y="231" fill="#1E3A8A">G2C</text>
+      <rect x="104" y="214" width="56" height="26" rx="13" fill="#DBEAFE"/><text x="132" y="231" fill="#1E3A8A">G2G</text>
+      <rect x="180" y="214" width="64" height="26" rx="13" fill="#E0F2FE"/><text x="212" y="231" fill="#075985">Adoption</text>
+      <rect x="248" y="214" width="64" height="26" rx="13" fill="#E0F2FE"/><text x="280" y="231" fill="#075985">Maturity</text>
+      <rect x="330" y="214" width="60" height="26" rx="13" fill="#E0E7FF"/><text x="360" y="231" fill="#3730A3">Survey</text>
+      <rect x="394" y="214" width="68" height="26" rx="13" fill="#E0E7FF"/><text x="428" y="231" fill="#3730A3">Case study</text>
+      <rect x="478" y="214" width="60" height="26" rx="13" fill="#FEF3C7"/><text x="508" y="231" fill="#92400E">Local</text>
+      <rect x="542" y="214" width="68" height="26" rx="13" fill="#FEF3C7"/><text x="576" y="231" fill="#92400E">National</text>
+    </g>
+
+    <!-- peta celah: heatmap kecil -->
+    <g transform="translate(200 268)">
+      <text x="0" y="12" font-size="11" font-weight="600" fill="#475569">Gap map</text>
+      <g transform="translate(64 0)">
+        <rect x="0" y="0" width="22" height="16" rx="3" fill="#1E3A8A"/>
+        <rect x="26" y="0" width="22" height="16" rx="3" fill="#3B82F6"/>
+        <rect x="52" y="0" width="22" height="16" rx="3" fill="#93C5FD"/>
+        <rect x="78" y="0" width="22" height="16" rx="3" fill="#DBEAFE"/>
+        <rect x="104" y="0" width="22" height="16" rx="3" fill="#fff" stroke="#F59E0B" stroke-width="2"/>
+        <rect x="130" y="0" width="22" height="16" rx="3" fill="#93C5FD"/>
+        <rect x="0" y="20" width="22" height="16" rx="3" fill="#3B82F6"/>
+        <rect x="26" y="20" width="22" height="16" rx="3" fill="#DBEAFE"/>
+        <rect x="52" y="20" width="22" height="16" rx="3" fill="#fff" stroke="#F59E0B" stroke-width="2"/>
+        <rect x="78" y="20" width="22" height="16" rx="3" fill="#1E3A8A"/>
+        <rect x="104" y="20" width="22" height="16" rx="3" fill="#93C5FD"/>
+        <rect x="130" y="20" width="22" height="16" rx="3" fill="#3B82F6"/>
+      </g>
+    </g>
+  </g>
+</svg>
